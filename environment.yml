@@ -1,18 +1,22 @@
-# Packages this project needs. Not final: we are deciding whether to reuse an
-# existing environment or build a new one. Versions to be pinned once that's settled.
-name: sensor-sync
+# Project environment.
+#   conda env create -f environment.yml
+#   conda activate sensorsync
+#   python -m ipykernel install --user --name sensorsync --display-name "Python (sensorsync)"
+# PyTorch comes from the CUDA 11.8 wheels; for CPU-only machines drop the --index-url line.
+name: sensorsync
 channels:
-  - pytorch
-  - nvidia
-  - conda-forge
+  - defaults
 dependencies:
-  - python
-  - numpy
-  - scipy          # .mat loading, interpolation, signal processing
-  - pandas
-  - pyarrow        # parquet handoff files
-  - scikit-learn   # GP surrogate, metrics (kappa, F1)
-  - matplotlib
-  - tqdm
-  - ipykernel      # run notebooks in this environment
-  - pytorch        # CNNs, neural operator (with CUDA)
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu118
+      - torch==2.7.1
+      - numpy==2.4.6
+      - scipy==1.17.1        # .mat loading, interpolation, statistics
+      - pandas==3.1.2
+      - pyarrow==26.0.1      # parquet cache and handoff files
+      - scikit-learn==1.9.1  # GP surrogate, kappa and F1
+      - matplotlib==3.11.2
+      - tqdm==4.70.1
+      - ipykernel==7.4.0     # run the notebooks in this environment

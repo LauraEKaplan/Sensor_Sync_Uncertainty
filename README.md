@@ -5,14 +5,14 @@ CS 152 Scientific ML · Final Project · Professor Abani K. Patra
 
 ## Measuring and Mitigating Multimodal Sensor Synchronization Uncertainty
 
-Wearable sensors rarely tick in perfect lockstep. When eye-tracking and head-motion
+Wearable sensors rarely tick in perfect synchronization. When eye-tracking and head-motion
 streams drift apart by even a fraction of a second, models that combine them can
 quietly get worse.
 
-We study this with the [Gaze-in-Wild](https://doi.org/10.1038/s41598-020-59251-5)
+We study this using the [Gaze-in-Wild](https://doi.org/10.1038/s41598-020-59251-5)
 dataset. During a steady fixation, the eyes counter-rotate against the head
 (the vestibulo-ocular reflex), so eye and head velocities cancel only when the two
-streams are aligned. That gives us a physical handle on timing.
+streams are aligned. That gives us a physical reference for timing.
 
 We ask three questions:
 
@@ -20,9 +20,9 @@ We ask three questions:
 2. **How much misalignment does it take before head motion stops helping gaze-event classification?**
 3. **If a classifier knows how uncertain the sync is, can it recover the lost accuracy?**
 
-> 🚧 Work in progress: the structure is in place and we are filling in each section.
+> Work in progress: the structure is in place and we are filling in each section.
 
-## What's here
+## Contents
 
 | File | What it does |
 |---|---|
@@ -39,7 +39,7 @@ data ─► 00 audit ─┬─► 01 sync ────┐
                   └─► 02 impact ──┴─► 03 fusion ─► final results
 ```
 
-## How the notebooks are organized
+## Organization logic
 
 Every notebook follows the same eight sections, so it's easy to follow one step
 across all of our experiments:
@@ -55,13 +55,13 @@ that the next notebook reads.
 2. Point `DATA_ROOT` in `giw_prep.py` to the Gaze-in-Wild data folder (the data is not stored in this repo).
 3. Run the notebooks in order, starting with `00_data_audit_stats.ipynb`.
 
-## Our ground rules
+## Established rules
 
 - Known offsets are created in exactly one place (`giw_prep.inject_offset`), and only the head stream is shifted.
 - We hold out one participant at a time, using the same participants as the original Gaze-in-Wild study (1, 2, 3, 6, 8, 9, 12, 16, 17, 22).
 - When several people labelled the same recording, each label counts as 1/N, following the original study.
 
-## Open questions we're working through
+## Open questions
 
 These are marked `CONCERN Cn` in the code so we can find them later.
 
