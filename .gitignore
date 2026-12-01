@@ -1,0 +1,20 @@
+# Data and generated caches (raw data lives outside the repo)
+cache/
+*.mat
+
+# Large / regenerated results
+results/**/handoff/*.parquet
+results/**/checkpoints/
+*.pt
+*.ckpt
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

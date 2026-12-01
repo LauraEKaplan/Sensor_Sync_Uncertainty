@@ -1,0 +1,18 @@
+# Packages this project needs. Not final: we are deciding whether to reuse an
+# existing environment or build a new one. Versions to be pinned once that's settled.
+name: sensor-sync
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python
+  - numpy
+  - scipy          # .mat loading, interpolation, signal processing
+  - pandas
+  - pyarrow        # parquet handoff files
+  - scikit-learn   # GP surrogate, metrics (kappa, F1)
+  - matplotlib
+  - tqdm
+  - ipykernel      # run notebooks in this environment
+  - pytorch        # CNNs, neural operator (with CUDA)
