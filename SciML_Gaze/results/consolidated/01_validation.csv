@@ -1,0 +1,14 @@
+filename,expected_rows,observed_rows,passed
+sensor_file_inventory.csv,136,136,True
+sensor_recording_statistics.csv,136,136,True
+sensor_signal_statistics.csv,1904,1904,True
+sensor_version_comparison.csv,1700,1700,True
+annotation_statistics.csv,50,50,True
+annotation_sensor_alignment.csv,50,50,True
+unique_recording_statistics.csv,37,37,True
+inter_annotator_agreement.csv,25,25,True
+baseline_lag_estimates.csv,1900,1900,True
+cross_correlation_curves.csv,343900,343900,True
+vor_gain_residual_statistics.csv,11400,11400,True
+synthetic_offset_recovery.csv,14144,14144,True
+sensor_processing_errors.csv,0,0,True

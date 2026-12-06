@@ -1,0 +1,178 @@
+
+=== PRIMARY VOR MODEL RESULTS ===
+ archive      axis         subset  alignment      model  recordings  median_gain  mean_gain  sd_gain  median_rmse  median_mae  median_r2  median_residual_std
+11673645   azimuth confidence_0.3 fitted_lag fixed_gain          68     1.000000   1.000000 0.000000    55.010387   21.195991  -0.137823            55.003028
+11673645   azimuth confidence_0.3 fitted_lag      huber          68     0.461312   0.466896 0.127043    52.220776   18.725890   0.011880            52.213168
+11673645   azimuth confidence_0.3 fitted_lag        ols          68     0.258761   0.279156 0.103387    51.861366   19.546840   0.020226            51.861366
+11673645   azimuth confidence_0.3   zero_lag fixed_gain          68     1.000000   1.000000 0.000000    55.268753   18.686282  -0.161449            55.262051
+11673645   azimuth confidence_0.3   zero_lag      huber          68     0.607497   0.596386 0.108902    52.818257   17.650550  -0.033878            52.801490
+11673645   azimuth confidence_0.3   zero_lag        ols          68     0.189684   0.197480 0.141456    52.032995   19.695169   0.008767            52.032995
+11673645 elevation confidence_0.3 fitted_lag fixed_gain          68     1.000000   1.000000 0.000000    35.602307   14.365857  -0.048077            35.588323
+11673645 elevation confidence_0.3 fitted_lag      huber          68     0.435259   0.439263 0.198834    33.839250   12.215797   0.014285            33.826554
+11673645 elevation confidence_0.3 fitted_lag        ols          68     0.333809   0.331584 0.170730    33.718396   12.385855   0.015863            33.718396
+11673645 elevation confidence_0.3   zero_lag fixed_gain          68     1.000000   1.000000 0.000000    35.710576   14.051928  -0.060932            35.696575
+11673645 elevation confidence_0.3   zero_lag      huber          68     0.491021   0.499682 0.139569    33.948389   12.183326   0.008572            33.935031
+11673645 elevation confidence_0.3   zero_lag        ols          68     0.312178   0.287649 0.213313    33.732233   12.432865   0.015143            33.732233
+11673717   azimuth confidence_0.3 fitted_lag fixed_gain          68     1.000000   1.000000 0.000000    54.743688   21.343738  -0.142470            54.724427
+11673717   azimuth confidence_0.3 fitted_lag      huber          68     0.459100   0.460407 0.124371    52.191308   18.538696   0.011844            52.184202
+11673717   azimuth confidence_0.3 fitted_lag        ols          68     0.257041   0.276306 0.101917    51.864644   19.559386   0.020142            51.864644
+11673717   azimuth confidence_0.3   zero_lag fixed_gain          68     1.000000   1.000000 0.000000    54.986515   18.788889  -0.170443            54.958381
+11673717   azimuth confidence_0.3   zero_lag      huber          68     0.591909   0.582040 0.105305    52.783236   17.473314  -0.031171            52.766260
+11673717   azimuth confidence_0.3   zero_lag        ols          68     0.185766   0.195083 0.139646    52.038042   19.687877   0.008690            52.038042
+11673717 elevation confidence_0.3 fitted_lag fixed_gain          68     1.000000   1.000000 0.000000    35.622000   14.409523  -0.049969            35.608066
+11673717 elevation confidence_0.3 fitted_lag      huber          68     0.436624   0.434675 0.196689    33.869265   12.220650   0.014241            33.856526
+11673717 elevation confidence_0.3 fitted_lag        ols          68     0.329429   0.328128 0.168428    33.720954   12.374564   0.015736            33.720954
+11673717 elevation confidence_0.3   zero_lag fixed_gain          68     1.000000   1.000000 0.000000    35.740080   14.113908  -0.063924            35.726071
+11673717 elevation confidence_0.3   zero_lag      huber          68     0.482107   0.491977 0.137838    33.953503   12.195726   0.008608            33.940322
+11673717 elevation confidence_0.3   zero_lag        ols          68     0.309060   0.284656 0.210247    33.733564   12.441847   0.014934            33.733564
+
+=== GAIN CONFIDENCE SENSITIVITY ===
+ archive      axis         subset  alignment model  recordings  median_gain  mean_gain  sd_gain  median_rmse  median_mae  median_r2  median_residual_std
+11673645   azimuth confidence_0.3 fitted_lag huber          68     0.461312   0.466896 0.127043    52.220776   18.725890   0.011880            52.213168
+11673645   azimuth confidence_0.3   zero_lag huber          68     0.607497   0.596386 0.108902    52.818257   17.650550  -0.033878            52.801490
+11673645   azimuth confidence_0.5 fitted_lag huber          68     0.568717   0.565181 0.119659    41.199435   13.669413   0.037941            41.199176
+11673645   azimuth confidence_0.5   zero_lag huber          68     0.655971   0.655881 0.098272    41.901823   13.241215   0.007746            41.898267
+11673645   azimuth confidence_0.7 fitted_lag huber          68     0.650605   0.628963 0.119361    31.808573   10.481279   0.087969            31.804042
+11673645   azimuth confidence_0.7   zero_lag huber          68     0.694807   0.682476 0.099716    32.164249   10.211352   0.068534            32.158639
+11673645   azimuth confidence_0.9 fitted_lag huber          68     0.707823   0.679637 0.110169    22.473850    8.022883   0.217712            22.468465
+11673645   azimuth confidence_0.9   zero_lag huber          68     0.721112   0.706984 0.098247    22.511552    7.863975   0.212091            22.506654
+11673645 elevation confidence_0.3 fitted_lag huber          68     0.435259   0.439263 0.198834    33.839250   12.215797   0.014285            33.826554
+11673645 elevation confidence_0.3   zero_lag huber          68     0.491021   0.499682 0.139569    33.948389   12.183326   0.008572            33.935031
+11673645 elevation confidence_0.5 fitted_lag huber          68     0.501629   0.500364 0.177684    26.863130    9.825335   0.032061            26.842701
+11673645 elevation confidence_0.5   zero_lag huber          68     0.521218   0.529305 0.141756    27.184667    9.973254   0.026262            27.163801
+11673645 elevation confidence_0.7 fitted_lag huber          68     0.530573   0.535930 0.165884    21.767436    8.314112   0.063631            21.746410
+11673645 elevation confidence_0.7   zero_lag huber          68     0.541327   0.547651 0.145584    21.766414    8.416578   0.055153            21.745580
+11673645 elevation confidence_0.9 fitted_lag huber          68     0.549341   0.558834 0.149382    16.820024    6.854726   0.107088            16.819666
+11673645 elevation confidence_0.9   zero_lag huber          68     0.561815   0.552226 0.154262    16.866496    6.952274   0.092400            16.862569
+11673717   azimuth confidence_0.3 fitted_lag huber          68     0.459100   0.460407 0.124371    52.191308   18.538696   0.011844            52.184202
+11673717   azimuth confidence_0.3   zero_lag huber          68     0.591909   0.582040 0.105305    52.783236   17.473314  -0.031171            52.766260
+11673717   azimuth confidence_0.5 fitted_lag huber          68     0.558646   0.556256 0.116366    40.612227   13.692255   0.038708            40.608633
+11673717   azimuth confidence_0.5   zero_lag huber          68     0.642563   0.640383 0.094271    41.209909   13.164974   0.009246            41.206506
+11673717   azimuth confidence_0.7 fitted_lag huber          68     0.636129   0.615664 0.116530    31.592317   10.582536   0.088891            31.581541
+11673717   azimuth confidence_0.7   zero_lag huber          68     0.671727   0.666798 0.095167    32.046223   10.239118   0.068901            32.038280
+11673717   azimuth confidence_0.9 fitted_lag huber          68     0.689570   0.664524 0.106075    22.492949    8.113270   0.218429            22.487688
+11673717   azimuth confidence_0.9   zero_lag huber          68     0.702692   0.689209 0.093978    22.529275    7.913684   0.214011            22.524841
+11673717 elevation confidence_0.3 fitted_lag huber          68     0.436624   0.434675 0.196689    33.869265   12.220650   0.014241            33.856526
+11673717 elevation confidence_0.3   zero_lag huber          68     0.482107   0.491977 0.137838    33.953503   12.195726   0.008608            33.940322
+11673717 elevation confidence_0.5 fitted_lag huber          68     0.491838   0.491826 0.173499    26.868623    9.852456   0.031835            26.847390
+11673717 elevation confidence_0.5   zero_lag huber          68     0.514565   0.520259 0.139562    27.183938   10.021810   0.026035            27.163016
+11673717 elevation confidence_0.7 fitted_lag huber          68     0.523859   0.526126 0.161753    21.777207    8.345897   0.063087            21.755915
+11673717 elevation confidence_0.7   zero_lag huber          68     0.532129   0.538101 0.142496    21.785024    8.465827   0.054483            21.764454
+11673717 elevation confidence_0.9 fitted_lag huber          68     0.543296   0.548420 0.146401    16.828788    6.884293   0.106166            16.828441
+11673717 elevation confidence_0.9   zero_lag huber          68     0.551077   0.541729 0.150920    16.876114    6.989564   0.091715            16.872038
+
+=== LABEL-SPECIFIC GAIN ===
+ archive      axis  subset  alignment model  recordings  median_gain  mean_gain  sd_gain  median_rmse  median_mae  median_r2  median_residual_std
+11673645   azimuth label_0 fitted_lag huber          68     0.577056   0.554564 0.120100    55.432127   21.187380   0.024411            55.375672
+11673645   azimuth label_0   zero_lag huber          68     0.671907   0.662271 0.105194    56.037808   19.730949  -0.005451            55.903730
+11673645   azimuth label_1 fitted_lag huber          67     0.639799   0.606824 0.156320    18.605200    6.034759   0.059929            18.602679
+11673645   azimuth label_1   zero_lag huber          67     0.649273   0.637439 0.143970    18.673794    5.936888   0.056216            18.671156
+11673645   azimuth label_4 fitted_lag huber          68     0.322413   0.313417 0.102094    59.358071   23.281576   0.009909            59.349463
+11673645   azimuth label_4   zero_lag huber          68     0.435218   0.430972 0.139560    60.069347   22.672874  -0.036400            60.063444
+11673645 elevation label_0 fitted_lag huber          68     0.464312   0.474190 0.216886    37.350009   14.067193   0.024186            37.349086
+11673645 elevation label_0   zero_lag huber          68     0.535709   0.541065 0.159031    37.325790   13.929861   0.019033            37.324624
+11673645 elevation label_1 fitted_lag huber          67     0.518407   0.535242 0.150157    13.392135    5.385797   0.090151            13.384726
+11673645 elevation label_1   zero_lag huber          67     0.541108   0.546401 0.152884    13.349842    5.295412   0.098941            13.340501
+11673645 elevation label_4 fitted_lag huber          68     0.238067   0.264310 0.195789    41.952701   16.031438   0.003750            41.911919
+11673645 elevation label_4   zero_lag huber          68     0.373064   0.371900 0.163884    41.976457   15.693515  -0.001237            41.939495
+11673717   azimuth label_0 fitted_lag huber          68     0.563231   0.544953 0.116997    55.449896   21.252380   0.025503            55.397732
+11673717   azimuth label_0   zero_lag huber          68     0.653731   0.646470 0.101835    56.146731   19.898528  -0.002665            56.106786
+11673717   azimuth label_1 fitted_lag huber          67     0.628401   0.595767 0.156418    18.599374    6.074716   0.059541            18.596561
+11673717   azimuth label_1   zero_lag huber          67     0.635121   0.625095 0.140810    18.661338    5.991787   0.055697            18.658679
+11673717   azimuth label_4 fitted_lag huber          68     0.319199   0.308921 0.100142    59.290720   23.263209   0.010283            59.284076
+11673717   azimuth label_4   zero_lag huber          68     0.425324   0.421304 0.135508    60.002237   22.658107  -0.035606            59.995996
+11673717 elevation label_0 fitted_lag huber          68     0.464184   0.467780 0.212215    37.307520   14.102360   0.024049            37.306503
+11673717 elevation label_0   zero_lag huber          68     0.535239   0.532042 0.154797    37.267902   13.932386   0.018879            37.266399
+11673717 elevation label_1 fitted_lag huber          67     0.509289   0.526237 0.148263    13.406787    5.440236   0.088937            13.399437
+11673717 elevation label_1   zero_lag huber          67     0.528533   0.537021 0.149918    13.368076    5.314437   0.098060            13.363624
+11673717 elevation label_4 fitted_lag huber          68     0.229449   0.259288 0.192077    41.951598   16.086451   0.003643            41.910822
+11673717 elevation label_4   zero_lag huber          68     0.367655   0.366575 0.161083    41.977464   15.710320  -0.000958            41.940434
+
+=== RMSE IMPROVEMENT FROM LAG FITTING ===
+archive   axis       subset          model     
+11673645  azimuth    confidence_0.3  fixed_gain    0.999433
+                                     huber         1.891700
+                                     ols           0.481997
+                     confidence_0.5  fixed_gain    0.374286
+                                     huber         1.225742
+                                     ols           0.510204
+                     confidence_0.7  fixed_gain    0.226373
+                                     huber         0.997961
+                                     ols           0.415685
+                     confidence_0.9  fixed_gain    0.139466
+                                     huber         0.583290
+                                     ols           0.296420
+                     label_0         fixed_gain    0.629043
+                                     huber         1.278652
+                                     ols           0.386618
+                     label_1         fixed_gain   -0.068311
+                                     huber         0.236557
+                                     ols           0.004495
+                     label_4         fixed_gain    0.916506
+                                     huber         2.065447
+                                     ols           0.547842
+          elevation  confidence_0.3  fixed_gain    0.172576
+                                     huber         0.144172
+                                     ols           0.058513
+                     confidence_0.5  fixed_gain    0.202467
+                                     huber         0.142352
+                                     ols           0.089831
+                     confidence_0.7  fixed_gain    0.144672
+                                     huber         0.129370
+                                     ols           0.074298
+                     confidence_0.9  fixed_gain    0.137473
+                                     huber         0.112648
+                                     ols           0.059548
+                     label_0         fixed_gain    0.207212
+                                     huber         0.164575
+                                     ols           0.067353
+                     label_1         fixed_gain   -0.236720
+                                     huber        -0.133572
+                                     ols          -0.143275
+                     label_4         fixed_gain    0.306922
+                                     huber         0.182119
+                                     ols           0.032866
+11673717  azimuth    confidence_0.3  fixed_gain    0.908840
+                                     huber         1.743568
+                                     ols           0.484084
+                     confidence_0.5  fixed_gain    0.411706
+                                     huber         1.208816
+                                     ols           0.487250
+                     confidence_0.7  fixed_gain    0.292386
+                                     huber         0.995294
+                                     ols           0.417033
+                     confidence_0.9  fixed_gain    0.247930
+                                     huber         0.686665
+                                     ols           0.366569
+                     label_0         fixed_gain    0.705021
+                                     huber         1.192454
+                                     ols           0.400721
+                     label_1         fixed_gain   -0.079797
+                                     huber         0.210055
+                                     ols           0.007247
+                     label_4         fixed_gain    1.070941
+                                     huber         2.080466
+                                     ols           0.532652
+          elevation  confidence_0.3  fixed_gain    0.175139
+                                     huber         0.147625
+                                     ols           0.061095
+                     confidence_0.5  fixed_gain    0.202772
+                                     huber         0.145181
+                                     ols           0.099863
+                     confidence_0.7  fixed_gain    0.138576
+                                     huber         0.131096
+                                     ols           0.098633
+                     confidence_0.9  fixed_gain    0.162786
+                                     huber         0.098506
+                                     ols           0.062075
+                     label_0         fixed_gain    0.237252
+                                     huber         0.178970
+                                     ols           0.070862
+                     label_1         fixed_gain   -0.284171
+                                     huber        -0.107445
+                                     ols          -0.135749
+                     label_4         fixed_gain    0.256494
+                                     huber         0.187391
+                                     ols           0.027514
+
+All VOR statistics saved.

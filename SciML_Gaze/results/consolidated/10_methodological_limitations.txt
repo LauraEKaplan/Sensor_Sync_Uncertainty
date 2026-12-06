@@ -1,0 +1,49 @@
+DATASET AND ANALYSIS LIMITATIONS
+
+1. Archive 11673717 is provisionally designated as
+   the primary archive. Official identity requires
+   documentation verification.
+
+2. The downloaded archives contain 20 participant
+   IDs, while the publication reports 19 participants.
+
+3. The two archives contain the same recordings and
+   are not independent datasets.
+
+4. Individual annotation files cover 37 recordings.
+   Processed labels and individual annotation labels
+   must not be assumed to share identical semantics.
+
+5. Semantic label definitions, task mapping, velocity
+   units and coordinate conventions require verification.
+
+6. The approximately 300 Hz time grid represents
+   processed data, not necessarily native sensor rates.
+
+7. Apparent cross-correlation lags are not independently
+   verified hardware synchronization errors.
+
+8. Effective compensatory regression gains are not
+   necessarily clinical VOR gains.
+
+9. Confidence thresholds change the observation
+   population and potentially behavioral composition.
+
+10. Baseline-adjusted synthetic recovery uses the
+    original unperturbed recording and is oracle-assisted.
+
+11. Correlation peak width measures ambiguity, not
+    calibrated statistical uncertainty.
+
+12. Regression results are descriptive in-sample fits.
+
+13. Repeated offsets, axes, recordings and archive
+    versions must not be treated as independent subjects.
+
+14. Participant-level held-out evaluation and uncertainty
+    calibration remain outstanding.
+
+15. Eight confidence values above one were retained
+    in the initial quality analysis but excluded from
+    subsequent correlation analyses. This explains the
+    small discrepancy in retained sample counts.

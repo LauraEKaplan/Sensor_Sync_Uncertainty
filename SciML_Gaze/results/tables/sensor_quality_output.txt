@@ -1,0 +1,133 @@
+
+=== SENSOR QUALITY ===
+
+ARCHIVE: 11673645
+Total samples: 5844633
+Finite eye samples: 5844633
+Finite head samples: 5844633
+Finite paired samples: 5844633
+Confidence outside [0,1]: 10
+Valid samples: 4908437
+Pooled valid percentage: 83.98195404228119
+Valid nonzero-label samples: 2829347
+Valid sample duration (minutes): 272.6956377662605
+
+Recording-level valid percentage:
+count    68.000000
+mean     83.862880
+std       9.226256
+min      56.910412
+25%      80.933944
+50%      85.088520
+75%      89.843781
+max      96.658152
+Name: valid_pct, dtype: float64
+
+Lowest quality recordings:
+ participant  trial  valid_pct
+          20      2  56.910412
+          20      4  58.936535
+          11      4  60.495748
+          13      4  60.583003
+           2      3  63.277749
+          20      1  67.880724
+          20      3  71.040386
+          17      4  71.279110
+           6      3  74.592328
+          16      4  74.967924
+
+ARCHIVE: 11673717
+Total samples: 5844633
+Finite eye samples: 5844633
+Finite head samples: 5844633
+Finite paired samples: 5844633
+Confidence outside [0,1]: 10
+Valid samples: 4908437
+Pooled valid percentage: 83.98195404228119
+Valid nonzero-label samples: 2829347
+Valid sample duration (minutes): 272.6956377662605
+
+Recording-level valid percentage:
+count    68.000000
+mean     83.862880
+std       9.226256
+min      56.910412
+25%      80.933944
+50%      85.088520
+75%      89.843781
+max      96.658152
+Name: valid_pct, dtype: float64
+
+Lowest quality recordings:
+ participant  trial  valid_pct
+          20      2  56.910412
+          20      4  58.936535
+          11      4  60.495748
+          13      4  60.583003
+           2      3  63.277749
+          20      1  67.880724
+          20      3  71.040386
+          17      4  71.279110
+           6      3  74.592328
+          16      4  74.967924
+
+=== CONFIDENCE THRESHOLD SENSITIVITY ===
+ archive  threshold  total_samples  retained_samples  retained_pct
+11673645        0.0        5844633           5844623     99.999829
+11673645        0.3        5844633           4908437     83.981954
+11673645        0.5        5844633           4338974     74.238605
+11673645        0.7        5844633           3815996     65.290601
+11673645        0.9        5844633           2717664     46.498454
+11673717        0.0        5844633           5844623     99.999829
+11673717        0.3        5844633           4908437     83.981954
+11673717        0.5        5844633           4338974     74.238605
+11673717        0.7        5844633           3815996     65.290601
+11673717        0.9        5844633           2717664     46.498454
+
+=== FILTERED VELOCITY STATISTICS ===
+                                                median     p95_abs     p99_abs
+archive  signal     subset                                                    
+11673645 eye_az     all                      -0.046489  113.261042  296.156218
+                    confidence_filtered      -0.047862   78.467753  262.560105
+                    filtered_nonzero_labels  -0.012990   59.149346  228.713960
+         eye_el     all                      -0.093923   61.792210  191.396436
+                    confidence_filtered      -0.142528   43.671190  151.810884
+                    filtered_nonzero_labels  -0.127096   39.193461  124.768065
+         eye_speed  all                      14.522336  150.064896  340.792148
+                    confidence_filtered      12.773293  100.059657  302.789672
+                    filtered_nonzero_labels  11.107940   80.778388  270.758674
+         gaze_speed all                      11.910098  180.090299  393.444617
+                    confidence_filtered       9.695324  109.327640  327.389393
+                    filtered_nonzero_labels   8.637743   92.622294  292.844574
+         head_az    all                       0.041520   67.791575  132.692289
+                    confidence_filtered       0.023258   59.174049  111.158682
+                    filtered_nonzero_labels   0.034962   47.044842  102.792257
+         head_el    all                       0.152915   30.254920   50.456273
+                    confidence_filtered       0.142115   29.554596   49.707046
+                    filtered_nonzero_labels   0.120124   25.229778   40.409598
+         head_speed all                      13.202127   68.585364  132.663132
+                    confidence_filtered      12.543074   61.545694  111.635229
+                    filtered_nonzero_labels  10.606201   53.006603  104.084708
+11673717 eye_az     all                      -0.046489  113.261042  295.631441
+                    confidence_filtered      -0.047862   78.467753  262.560105
+                    filtered_nonzero_labels  -0.012990   59.149346  228.713960
+         eye_el     all                      -0.091301   61.792210  191.396436
+                    confidence_filtered      -0.142528   43.671190  151.810884
+                    filtered_nonzero_labels  -0.126588   39.193461  124.768065
+         eye_speed  all                      14.522336  150.064896  340.792148
+                    confidence_filtered      12.773293  100.059657  302.789672
+                    filtered_nonzero_labels  11.107940   80.778388  270.758674
+         gaze_speed all                      11.935937  180.232160  394.130984
+                    confidence_filtered       9.708797  109.637953  328.019089
+                    filtered_nonzero_labels   8.670447   92.635768  292.750863
+         head_az    all                       0.038326   68.290654  133.740949
+                    confidence_filtered       0.014763   58.994319  111.880367
+                    filtered_nonzero_labels   0.022346   47.188781  104.456909
+         head_el    all                       0.132017   30.442623   51.233285
+                    confidence_filtered       0.126122   29.999876   49.819055
+                    filtered_nonzero_labels   0.101953   25.471678   41.128226
+         head_speed all                      13.136693   68.793478  134.788532
+                    confidence_filtered      12.501752   61.792201  112.863557
+                    filtered_nonzero_labels  10.565108   53.136700  104.506707
+
+All quality statistics saved.

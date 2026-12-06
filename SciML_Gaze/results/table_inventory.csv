@@ -1,0 +1,38 @@
+filename,rows,columns,column_names,size_kb
+annotation_sensor_alignment.csv,50,10,participant; trial; labeller; annotation_samples; sensor_samples; same_length; exact_timestamp_match; timestamp_match_1us; max_timestamp_error_sec; mean_timestamp_error_sec,2.2
+annotation_statistics.csv,50,17,filename; participant; trial; labeller; n_samples; duration_sec; duration_min; median_dt_sec; sampling_hz; min_dt_sec; max_dt_sec; duplicate_timestamps; nonmonotonic_timestamps; zero_label_samples; nonzero_label_samples; per_complete_reported; per_complete_calculated,10.56
+baseline_lag_estimates.csv,1900,14,archive; participant; trial; axis; subset; sampling_hz; best_lag_samples; best_lag_ms; peak_correlation; zero_lag_correlation; correlation_improvement; peak_at_boundary; n_pairs_at_peak; n_pairs_at_zero,280.07
+baseline_lag_summary.csv,28,11,archive; axis; subset; recordings; mean_lag_ms; median_lag_ms; sd_lag_ms; median_peak_r; median_zero_r; median_improvement; boundary_peaks,4.22
+confidence_threshold_sensitivity.csv,680,7,archive; participant; trial; threshold; total_samples; retained_samples; retained_pct,30.36
+confidence_threshold_summary.csv,10,5,archive; threshold; total_samples; retained_samples; retained_pct,0.52
+cross_correlation_curves.csv,343900,9,archive; participant; trial; axis; subset; lag_samples; lag_ms; correlation; n_pairs,27950.72
+eye_head_correlation_summary.csv,54,9,archive; axis; subset; recordings; mean_pearson; median_pearson; sd_pearson; median_spearman; total_samples,6.41
+eye_head_correlations.csv,3666,10,archive; participant; trial; axis; subset; n_samples; pearson_r; spearman_r; eye_rms; head_rms,415.44
+inter_annotator_agreement.csv,25,12,participant; trial; labeller_a; labeller_b; timeline_match; total_samples; jointly_labelled_samples; joint_coverage_pct; agreement_all_pct; kappa_all; agreement_labelled_pct; kappa_labelled,3.03
+label_distribution_all_annotations.csv,6,3,label; n_samples; percentage,0.19
+label_file_inventory.csv,50,4,participant; trial; labeller; filename,1.64
+label_sample_counts.csv,258,7,filename; participant; trial; labeller; label; n_samples; percentage,14.81
+label_segments.csv,48935,11,filename; participant; trial; labeller; label; start_index; end_index; start_sec; end_sec; n_samples; duration_sec,5111.58
+paired_correlation_comparison.csv,204,6,participant; trial; axis; 11673645; 11673717; difference_B_minus_A,14.98
+participant_baseline_lags.csv,560,6,archive; participant; axis; subset; best_lag_ms; peak_correlation,38.61
+participant_eye_head_correlations.csv,120,5,archive; participant; axis; pearson_r; spearman_r,7.06
+participant_offset_recovery.csv,320,16,archive; axis; confidence_threshold; participant; experiments; absolute_mae_ms; absolute_rmse_ms; absolute_bias_ms; adjusted_mae_ms; adjusted_rmse_ms; adjusted_bias_ms; absolute_within_10ms_pct; adjusted_within_10ms_pct; median_peak_r; median_peak_width_ms; boundary_peaks,48.76
+participant_vor_statistics.csv,3360,10,archive; participant; axis; subset; alignment; model; gain; rmse; mae; r2,397.58
+processed_label_counts.csv,406,5,archive; participant; trial; label; n_samples,8.65
+recording_level_agreement.csv,5,7,participant; trial; joint_coverage_pct; agreement_all_pct; agreement_labelled_pct; kappa_all; kappa_labelled,0.57
+segment_duration_statistics.csv,6,7,label; n_segments; mean_duration_sec; median_duration_sec; std_duration_sec; min_duration_sec; max_duration_sec,0.72
+sensor_file_inventory.csv,136,6,archive; participant; trial; filename; size_mb; has_annotation,6.67
+sensor_processing_errors.csv,0,4,archive; filename; field; error,0.03
+sensor_quality_filtered.csv,136,15,archive; participant; trial; total_samples; finite_eye_samples; finite_head_samples; finite_paired_samples; finite_confidence_samples; confidence_outside_0_1; confidence_pass_samples; valid_samples; valid_pct; valid_labelled_samples; valid_labelled_pct; valid_sample_minutes,16.01
+sensor_recording_statistics.csv,136,29,archive; filename; participant; trial; n_samples; duration_sec; duration_min; nominal_sr; effective_sr; median_dt_sec; min_dt_sec; max_dt_sec; duplicate_timestamps; nonmonotonic_timestamps; nonfinite_timestamps; large_timestamp_gaps; confidence_mean; confidence_missing_pct; low_confidence_pct; nonzero_label_pct; label_length_matches; confidence_length_matches; ETG_toff; ZED_toff; HeadDrift_deg; HeadDrift_deg_cor; HeadDrift_rate; HeadDrift_rate_cor; DepthPresent,43.38
+sensor_signal_statistics.csv,1904,22,archive; participant; trial; signal; length_matches_t; n_values; n_finite; n_nan; n_inf; nonfinite_pct; mean; std; median; min; max; p01; p05; p25; p75; p95; p99; rms,510.24
+sensor_version_agreement.csv,25,5,field; recordings; identical_recordings; median_changed_pct; max_changed_pct,0.94
+sensor_version_comparison.csv,1700,11,filename; participant; trial; field; shape_match; n_values; n_changed; changed_pct; mean_abs_difference; rmse_difference; max_abs_difference,162.66
+synthetic_offset_by_magnitude.csv,192,16,archive; axis; confidence_threshold; requested_offset_ms; experiments; absolute_mae_ms; absolute_rmse_ms; absolute_bias_ms; adjusted_mae_ms; adjusted_rmse_ms; adjusted_bias_ms; absolute_within_10ms_pct; adjusted_within_10ms_pct; median_peak_r; median_peak_width_ms; boundary_peaks,32.94
+synthetic_offset_recovery.csv,14144,17,archive; participant; trial; axis; confidence_threshold; requested_offset_ms; actual_offset_ms; baseline_lag_ms; estimated_offset_ms; adjusted_offset_ms; absolute_error_ms; adjusted_error_ms; peak_r; peak_width_ms; boundary_peak; baseline_boundary; n_pairs,2496.34
+synthetic_offset_summary.csv,16,15,archive; axis; confidence_threshold; experiments; absolute_mae_ms; absolute_rmse_ms; absolute_bias_ms; adjusted_mae_ms; adjusted_rmse_ms; adjusted_bias_ms; absolute_within_10ms_pct; adjusted_within_10ms_pct; median_peak_r; median_peak_width_ms; boundary_peaks,3.21
+unique_recording_statistics.csv,37,17,filename; participant; trial; labeller; n_samples; duration_sec; duration_min; median_dt_sec; sampling_hz; min_dt_sec; max_dt_sec; duplicate_timestamps; nonmonotonic_timestamps; zero_label_samples; nonzero_label_samples; per_complete_reported; per_complete_calculated,7.88
+velocity_statistics_filtered.csv,2856,12,archive; participant; trial; signal; subset; n; mean; std; median; p95_abs; p99_abs; max_abs,429.25
+vor_alignment_improvement.csv,5700,9,archive; participant; trial; axis; subset; model; fitted_lag; zero_lag; rmse_reduction_pct,541.46
+vor_gain_residual_statistics.csv,11400,20,archive; participant; trial; axis; subset; alignment; lag_samples; lag_ms; fitted_peak_at_boundary; n_samples; model; gain; intercept; rmse; mae; median_abs_residual; residual_mean; residual_std; residual_p95_abs; r2,2657.7
+vor_gain_summary.csv,168,13,archive; axis; subset; alignment; model; recordings; median_gain; mean_gain; sd_gain; median_rmse; median_mae; median_r2; median_residual_std,27.79

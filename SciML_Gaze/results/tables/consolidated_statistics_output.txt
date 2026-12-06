@@ -1,0 +1,103 @@
+
+=== CONSOLIDATION VALIDATION ===
+                        filename  expected_rows  observed_rows  passed
+       sensor_file_inventory.csv            136            136    True
+ sensor_recording_statistics.csv            136            136    True
+    sensor_signal_statistics.csv           1904           1904    True
+   sensor_version_comparison.csv           1700           1700    True
+       annotation_statistics.csv             50             50    True
+ annotation_sensor_alignment.csv             50             50    True
+ unique_recording_statistics.csv             37             37    True
+   inter_annotator_agreement.csv             25             25    True
+      baseline_lag_estimates.csv           1900           1900    True
+    cross_correlation_curves.csv         343900         343900    True
+vor_gain_residual_statistics.csv          11400          11400    True
+   synthetic_offset_recovery.csv          14144          14144    True
+    sensor_processing_errors.csv              0              0    True
+
+=== DATASET SUMMARY ===
+                                      metric        value
+                         Sensor participants 2.000000e+01
+                           Sensor recordings 6.800000e+01
+                              Sensor samples 5.844633e+06
+                   Sensor duration (minutes) 3.247036e+02
+                     Sensor duration (hours) 5.411727e+00
+               Mean recording duration (sec) 2.865032e+02
+             Median recording duration (sec) 2.835908e+02
+           Mean effective sampling frequency 2.999946e+02
+                            Annotation files 5.000000e+01
+                      Annotated participants 1.600000e+01
+                        Annotated recordings 3.700000e+01
+                                  Annotators 5.000000e+00
+                 Annotated recording samples 3.307369e+06
+          Annotated recording duration (min) 1.837438e+02
+Annotation samples including repeated labels 4.483259e+06
+                  Nonzero annotation samples 2.435114e+06
+            Mean annotation completeness (%) 5.343925e+01
+        Recordings with annotation files (%) 5.441176e+01
+             Valid samples at confidence 0.3 4.908437e+06
+                           Valid samples (%) 8.398195e+01
+       Valid nonzero processed-label samples 2.829347e+06
+              Confidence outside valid range 1.000000e+01
+                        Duplicate timestamps 0.000000e+00
+                     Nonmonotonic timestamps 0.000000e+00
+                        Nonfinite timestamps 0.000000e+00
+                        Large timestamp gaps 0.000000e+00
+                 Missing head drift metadata 1.300000e+01
+          Exact annotation timestamp matches 5.000000e+01
+                       Pair-level mean kappa 7.370690e-01
+                  Recording-level mean kappa 7.257298e-01
+                       Synthetic experiments 1.414400e+04
+               Nonzero synthetic experiments 1.305600e+04
+                    Synthetic boundary peaks 4.300000e+01
+
+=== INTEGRATED PRIMARY RESULTS ===
+ archive      axis  confidence_threshold  retained_samples  retained_pct  mean_pearson_r  median_pearson_r  median_spearman_r  median_baseline_lag_ms  baseline_lag_sd_ms  median_peak_correlation  median_huber_gain  median_huber_rmse  median_huber_r2  absolute_offset_mae_ms  absolute_offset_rmse_ms  absolute_offset_bias_ms  absolute_within_10ms_pct  adjusted_offset_mae_ms  adjusted_within_10ms_pct  median_peak_width_ms  boundary_peaks
+11673717   azimuth                   0.3           4908437       83.9820         -0.1045           -0.0932            -0.4891                 85.0022             59.1152                   0.1419             0.4591            52.1913           0.0118                 99.7363                 123.7658                 -99.7363                    0.0000                  1.3195                   99.1422               96.6675             4.0
+11673717 elevation                   0.3           4908437       83.9820         -0.1198           -0.1203            -0.3779                 13.3336             98.3841                   0.1254             0.4366            33.8693           0.0142                 66.4554                 140.2291                 -21.9858                   27.9412                 10.0165                   97.3039               43.3345            13.0
+11673717   azimuth                   0.5           4338974       74.2386         -0.2114           -0.2059            -0.5695                 53.3341             36.7734                   0.2234             0.5586            40.6122           0.0387                 60.0501                  70.1982                 -59.9521                    1.4706                  0.0000                  100.0000               73.3344             0.0
+11673717 elevation                   0.5           4338974       74.2386         -0.1881           -0.1729            -0.4354                 10.0002             62.9003                   0.1887             0.4918            26.8686           0.0318                 31.1647                  69.5706                 -17.1694                   32.3529                  0.1103                   99.7549               33.3346             2.0
+11673717   azimuth                   0.7           3815996       65.2906         -0.3124           -0.3125            -0.6285                 33.3339             29.3013                   0.3240             0.6361            31.5923           0.0889                 40.4419                  49.4967                 -40.0497                    7.3529                  0.0000                  100.0000               56.6680             0.0
+11673717 elevation                   0.7           3815996       65.2906         -0.2550           -0.2453            -0.4731                  6.6668             52.5868                   0.2586             0.5239            21.7772           0.0631                 22.2512                  56.1606                  -6.2787                   44.1176                  0.0531                   99.8775               31.6674             1.0
+11673717   azimuth                   0.9           2717664       46.4985         -0.4596           -0.4768            -0.6646                 16.6670             24.2066                   0.4821             0.6896            22.4929           0.2184                 25.3436                  34.2884                 -24.4612                   17.6471                  0.0000                  100.0000               46.6676             0.0
+11673717 elevation                   0.9           2717664       46.4985         -0.3364           -0.3197            -0.5141                  3.3334             22.7648                   0.3315             0.5433            16.8288           0.1062                 12.3041                  23.1120                  -4.8530                   57.3529                  0.0000                  100.0000               26.6673             0.0
+
+=== OFFSET FAILURE ANALYSIS ===
+Flagged experiments: 70
+ archive  participant  trial      axis  confidence_threshold  requested_offset_ms  adjusted_error_ms  boundary_peak  baseline_boundary
+11673645            2      2 elevation                   0.3                 -150         973.347628          False              False
+11673645            2      2 elevation                   0.3                 -200         973.347628          False              False
+11673717            2      2 elevation                   0.3                 -150         970.014245          False              False
+11673717            2      2 elevation                   0.3                 -200         970.014245          False              False
+11673645            2      2 elevation                   0.3                 -100         946.680569           True              False
+11673717            2      2 elevation                   0.3                 -100         943.347187           True              False
+11673645            2      2 elevation                   0.3                  -75         920.013511           True              False
+11673717            2      2 elevation                   0.3                  -75         916.680129           True              False
+11673645           22      3 elevation                   0.3                  200        -783.345805          False              False
+11673717           22      3 elevation                   0.3                  200        -783.345805          False              False
+11673717            8      2 elevation                   0.3                 -200         716.676489           True              False
+11673645            8      2 elevation                   0.3                 -200         716.676489           True              False
+11673645            8      2 elevation                   0.3                  200        -676.675940          False              False
+11673717            8      2 elevation                   0.3                  200        -673.342561          False              False
+11673717           11      2 elevation                   0.3                  200        -610.009576          False              False
+
+=== CONSOLIDATION COMPLETE ===
+Recording master rows: 136
+Participant master rows: 40
+Integrated confidence rows: 16
+Output directory: results/consolidated
+01_validation.csv
+02_dataset_summary.csv
+03_integrated_confidence_results.csv
+04_confidence_effect_sizes.csv
+05_label_specific_results.csv
+06_archive_sensitivity.csv
+07_offset_failure_cases.csv
+08_recording_master_table.csv
+09_participant_master_table.csv
+10_methodological_limitations.txt
+11_label_mapping_comparison.csv
+12_processed_label_coverage.csv
+13_invalid_confidence_samples.csv
+label_mapping_all.csv
+label_mapping_confidence_filtered.csv

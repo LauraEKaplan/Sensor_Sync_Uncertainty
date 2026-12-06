@@ -1,0 +1,64 @@
+
+=== LABEL CROSS-TABULATION ===
+Subset: all
+processed_label        0       1       4
+individual_label                        
+0                 693655  622745  731745
+1                 219432  239353  101793
+2                  56221   46940   15819
+3                 158011   62083   99098
+4                  32046    7043  199334
+5                 506924  355980  335037
+
+=== ROW PERCENTAGES ===
+processed_label       0      1      4
+individual_label                     
+0                 33.87  30.41  35.73
+1                 39.14  42.70  18.16
+2                 47.25  39.45  13.30
+3                 49.50  19.45  31.05
+4                 13.44   2.95  83.61
+5                 42.32  29.72  27.97
+
+=== LABEL CROSS-TABULATION ===
+Subset: confidence_filtered
+processed_label        0       1       4
+individual_label                        
+0                 609471  603085  444610
+1                 214534  239056   90437
+2                  55601   46872   15380
+3                 143167   61235   77048
+4                  18810    6407   74723
+5                 487944  354838  296283
+
+=== ROW PERCENTAGES ===
+processed_label       0      1      4
+individual_label                     
+0                 36.78  36.39  26.83
+1                 39.43  43.94  16.62
+2                 47.18  39.77  13.05
+3                 50.87  21.76  27.38
+4                 18.82   6.41  74.77
+5                 42.84  31.15  26.01
+
+=== PROCESSED LABEL COVERAGE ===
+       total_samples  valid_samples  recordings  valid_pct
+label                                                     
+0            2267564        2079090          68  91.688261
+1            1592243        1557256          67  97.802660
+4            1984826        1272091          68  64.090807
+
+=== INVALID CONFIDENCE VALUES ===
+ participant  trial  sample_index   time_sec  confidence
+          12      2         73479 244.934129    1.018793
+          20      1             0   0.000000    1.005191
+          20      4             0   0.000000    1.017205
+          22      1             0   0.000000   -0.052706
+          22      3             0   0.000000    1.000081
+          23      2         80823 269.414548    1.050944
+           2      2        106224 354.085200    1.004436
+           6      2         60720 202.406647   -0.076286
+           9      2         91407 304.695603    1.002030
+           9      3         83685 278.953561    1.000489
+
+Label mapping analysis complete.
