@@ -1,0 +1,4 @@
+technique,estimates,mean_error_ms,median_absolute_error_ms,mean_absolute_error_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms
+cross-correlation (authors),1034,-36.211,14.391,36.933,,
+"reflex model, corrected error bars",1034,-39.335,16.401,40.032,0.758,80.5
+"reflex model, naive error bars",1034,-39.335,16.401,40.032,0.074,4.85

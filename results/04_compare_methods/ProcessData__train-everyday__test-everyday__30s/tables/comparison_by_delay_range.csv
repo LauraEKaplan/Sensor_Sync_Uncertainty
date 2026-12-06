@@ -1,0 +1,7 @@
+technique,delay_range,estimates,mean_error_ms,median_absolute_error_ms,mean_absolute_error_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms
+cross-correlation (authors),inside training range,470,-38.096,14.819,39.069,,
+cross-correlation (authors),outside training range,564,-34.291,15.36,35.011,,
+"reflex model, corrected error bars",inside training range,470,-40.934,16.403,42.36,0.76,82.85
+"reflex model, corrected error bars",outside training range,564,-37.511,16.691,38.012,0.766,81.2
+"reflex model, naive error bars",inside training range,470,-40.934,16.403,42.36,0.079,7.3
+"reflex model, naive error bars",outside training range,564,-37.511,16.691,38.012,0.087,7.2

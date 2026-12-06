@@ -1,0 +1,4 @@
+segment_length_seconds,segments,median_95_error_bar_width_ms,coverage_of_95_error_bar
+10,146,191.35,0.904
+30,51,50.6,0.745
+60,24,25.3,0.708

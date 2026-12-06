@@ -14,63 +14,111 @@ dataset. During a steady fixation, the eyes counter-rotate against the head
 (the vestibulo-ocular reflex), so eye and head velocities cancel only when the two
 streams are aligned. That gives us a physical reference for timing.
 
-We ask three questions:
+Our main question: **can we estimate the delay between the two streams, with error bars we can trust?**
+We add delays we know to the head signal and compare three techniques for recovering them:
 
-1. **Can we estimate the offset between streams, with trustworthy error bars?**
-2. **How much misalignment does it take before head motion stops helping gaze-event classification?**
-3. **If a classifier knows how uncertain the sync is, can it recover the lost accuracy?**
+1. **A physics-based reflex model** (one gain and one delay), starting from the authors' cross-correlation
+2. **A learned network** (CNN) that reads the delay from the signals
+3. **A neural operator** that learns how eye motion cancels head motion
 
-> Work in progress: the structure is in place and we are filling in each section.
+Two follow-up questions are set aside for later: how much misalignment hurts gaze-event
+classification, and whether a classifier that knows the sync uncertainty can recover the loss.
+
+> Work in progress: notebook 01 runs end to end; 02 and 03 are outlined.
+
+> **Temporary restriction for the preliminary report.** Our current runs train and test only on the
+> eye tracker's calibration routine (about 12 minutes of usable data instead of about 150), with
+> 10-second segments, so everything runs quickly. Our hypotheses are unchanged. For the final report
+> we plan to switch back to everyday activity, which gives far more data and a stronger test of
+> extrapolation. The switch is a setting in each notebook's setup cell (see "Data settings" below).
 
 ## Contents
 
 | File | What it does |
 |---|---|
-| `giw_prep.py` | Our shared toolkit: loading, labels, offset injection, windows, splits, metrics |
-| `00_data_audit_stats.ipynb` | A first look at the data: quality checks and summary statistics |
-| `01_sync_estimation_uq.ipynb` | Question 1: estimating offsets and their uncertainty |
-| `02_misalignment_impact_gp.ipynb` | Question 2: how misalignment affects classification |
-| `03_uncertainty_aware_fusion.ipynb` | Question 3: uncertainty-aware fusion, plus a wrap-up of all results |
+| `data_prep.py` | Shared data steps: loading, choosing moments, adding known delays, segments, participant folds |
+| `shared_scoring.py` | Shared scoring and the four standard figures every technique gets |
+| `00_data_audit.ipynb` | A first look at the data: what we can use, and the authors' own delays |
+| `01_physics_vor_fit.ipynb` | Technique 1: the authors' cross-correlation, then the reflex model with error bars |
+| `02_cnn_offset.ipynb` | Technique 2: a learned network (outline) |
+| `03_neural_operator.ipynb` | Technique 3: a neural operator (outline) |
+| `04_compare_methods.ipynb` | All three side by side, and whether the evidence supports our hypothesis |
+| `DECISIONS.md` | Every choice we made, why, and whether it is final |
 
-The notebooks run in order, and each one picks up where the last left off:
+The notebooks run in order. Each technique saves its estimates in the same format, and 04 compares them:
 
 ```
-data ─► 00 audit ─┬─► 01 sync ────┐
-                  └─► 02 impact ──┴─► 03 fusion ─► final results
+data ─► 00 audit ─► 01 reflex model ──┐
+                    02 network ───────┼─► 04 compare
+                    03 operator ──────┘
 ```
 
 ## Organization logic
 
-Every notebook follows the same eight sections, so it's easy to follow one step
-across all of our experiments:
+The three technique notebooks share the same sections, so we can follow one step across
+all of them and see exactly where each technique differs:
 
-**0 Setup · 1 Question · 2 Data view · 3 Methods · 4 Fit/train · 5 Evaluation · 6 Uncertainty · 7 Handoff**
+1. What we are trying to do
+2. Loading one recording
+3. Picking the moments where eye and head should cancel
+4. Adding a delay we know, so we can check our answers
+5. – 7. **The technique itself** (the only sections that differ)
+8. Running every segment at every added delay
+9. How close are our estimates to the delay we added?
+10. Are our error bars honest?
+11. A closer look (one extra question per technique)
+12. What we learned
 
-Results are saved to `results/<notebook>/` as figures, tables, and handoff files
-that the next notebook reads.
+Results are saved to `results/<notebook>/<data settings>/` as figures, tables, and files that later notebooks read.
+
+## Data settings
+
+Set in each notebook's setup cell (defaults in `data_prep.py`, section 1):
+
+| Setting | Options | Current |
+|---|---|---|
+| `DATA_VERSION` | `"ProcessData"`, `"ProcessData_cleaned"` | `"ProcessData"` |
+| `MOMENTS_FOR_TRAINING` (learned techniques) | `"everyday"`, `"calibration_routine"` | `"calibration_routine"` (temporary) |
+| `MOMENTS_FOR_TESTING` (every technique) | `"everyday"`, `"calibration_routine"` | `"calibration_routine"` (temporary) |
+| `SEGMENT_LENGTH_SECONDS` | any length | `10` |
+
+Each combination saves to its own results folder, for example
+`results/01_physics_vor_fit/ProcessData__train-calibration_routine__test-calibration_routine__10s/`,
+so switching never overwrites earlier results, and `04_compare_methods` only compares techniques run with the same settings.
+Every estimate also records the settings that produced it.
+
+## Words we use carefully
+
+- **Calibration** means estimating a model's parameters from data, as in our course notes.
+  Fitting the reflex model's gain and delay is calibration.
+- **Coverage** is how often an error bar contains the true value. An honest 95% error bar has 95% coverage.
+  (Our proposal called this "well-calibrated"; we use "coverage" to keep the two ideas apart.)
+- **Interpolation / extrapolation**: testing on delays inside / outside the range a learned technique trained on.
 
 ## Getting started
 
 1. Create the environment: `conda env create -f environment.yml`
-2. Point `DATA_ROOT` in `giw_prep.py` to the Gaze-in-Wild data folder (the data is not stored in this repo).
-3. Run the notebooks in order, starting with `00_data_audit_stats.ipynb`.
+2. Point `DATA_FOLDER` in `data_prep.py` to the Gaze-in-Wild data folder (the data is not stored in this repo).
+3. Run `00_data_audit.ipynb`, then the technique notebooks, then `04_compare_methods.ipynb`.
 
 ## Established rules
 
-- Known offsets are created in exactly one place (`giw_prep.inject_offset`), and only the head stream is shifted.
-- We hold out one participant at a time, using the same participants as the original Gaze-in-Wild study (1, 2, 3, 6, 8, 9, 12, 16, 17, 22).
-- When several people labelled the same recording, each label counts as 1/N, following the original study.
+- Known delays are created in exactly one place (`data_prep.add_known_delay`), and only the head signal is shifted.
+- Delays are added to the whole recording before it is cut into segments.
+- Moments are chosen from the signals alone, never from the hand labels.
+- Learned techniques are tested on participants they never trained on, one held-out participant at a time,
+  using the same participants as the original Gaze-in-Wild study (1, 2, 3, 6, 8, 9, 12, 16, 17, 22).
 
 ## Open questions
 
-These are marked `CONCERN Cn` in the code so we can find them later.
+See `DECISIONS.md` for the full list. The main ones right now:
 
-- **C1:** Shift the full recording first, then cut it into windows.
-- **C2:** Train the classifiers on aligned data and test them across offsets, so later experiments can reuse them fairly.
-- **C3:** Pick the samples used for sync estimation without using hand labels.
-- **C4:** Make sure every offset estimate comes from a model that never saw that participant.
-- **C5:** Use all recordings for sync estimation, including the ones without labels.
-- **C6:** Choose the offset ranges after the data audit.
+- Everyday activity shows an apparent 15 ms lag that the calibration routine does not (see `investigations/lag_15ms`).
+  How do we treat it when we switch back to everyday activity for the final report?
+- About 1 in 5 everyday-activity estimates misses by more than 50 ms. Which segments are these?
+- Our corrected error bars reach 84% coverage instead of 95%. Can a better correction for correlated samples close the gap?
+- Which data version is our main one: `ProcessData` or `ProcessData_cleaned`? No difference so far.
+- Which kind of error bar the learned techniques should give (noise in the data, or what the model does not know).
 
 ## Reference
 
