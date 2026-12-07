@@ -223,10 +223,15 @@ def describe_recordings(recordings: pd.DataFrame) -> pd.DataFrame:
 # =============================================================================
 
 def usable_sample_mask(recording: pd.DataFrame) -> np.ndarray:
-    """True where the eye tracker is confident and no velocity is missing."""
+    """True where the eye tracker is confident and no velocity is missing.
+
+    Confidence must also lie between 0 and 1: a few samples fall outside that range
+    (found in our partner's statistics, SciML_Gaze/), and we do not trust those either.
+    """
     velocities = recording[["eye_horizontal_velocity", "eye_vertical_velocity",
                             "head_horizontal_velocity", "head_vertical_velocity"]].to_numpy()
-    confident = recording.eye_tracker_confidence.to_numpy() >= MIN_EYE_TRACKER_CONFIDENCE
+    confidence = recording.eye_tracker_confidence.to_numpy()
+    confident = (confidence >= MIN_EYE_TRACKER_CONFIDENCE) & (confidence <= 1.0)
     return confident & np.isfinite(velocities).all(axis=1)
 
 

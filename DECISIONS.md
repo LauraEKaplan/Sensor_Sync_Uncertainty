@@ -27,7 +27,7 @@ The settings themselves live in `data_prep.py`, section 1.
 
 | Decision | Status | Why |
 |---|---|---|
-| Positive delay = head signal arrives late | Settled | One convention everywhere: delayed head(t) = head(t - delay). |
+| Positive delay = head signal arrives late | Settled | One convention everywhere: delayed head(t) = head(t - delay). This matches the Gaze-in-Wild authors' code, where a positive `ETG_toff` moves the eye timestamps later to line them up with the head (inferred from their code). Our partner's statistics scripts use the opposite sign (positive = eye lags head); her lag numbers are flipped when we quote them. |
 | Add the delay to the whole recording, then cut segments | Settled | No segment loses data at its edges. |
 | Estimate one delay per 10-second segment | **Temporary** (preliminary report) | A recording has one true delay, but segments give many repeated, independent checks of coverage. The calibration routine is short (median 13 s), so we use 10 s; with everyday activity we used 30 s. Section 11 of notebook 01 compares 5, 10 and 20 s. |
 | Learned techniques must accept any segment length | Settled | Changing the segment length or the data settings then never forces a redesign. |
@@ -52,7 +52,42 @@ The settings themselves live in `data_prep.py`, section 1.
 | Decision | Status | Why |
 |---|---|---|
 | Hold out one participant at a time (1, 2, 3, 6, 8, 9, 12, 16, 17, 22) | Settled | Same participants as the Gaze-in-Wild authors, for comparability. |
-| Which uncertainty each technique reports | Open | A predicted spread captures noise in the data (aleatoric); an ensemble captures what the model does not know (epistemic). |
+| Report both kinds of uncertainty for the CNN (02): its predicted spread alone, and that spread plus the disagreement across an ensemble of 3 networks | Provisional | The predicted spread captures noise in the data (aleatoric); the ensemble disagreement adds what the models do not know (epistemic). Keeping both shows what the disagreement adds, like the naive and corrected error bars in 01. |
+| CNN input: the same segments and kept moments as 01, as 5 rows (4 velocities + kept-moments row); unkept moments set to 0 | Provisional | The CNN then sees exactly the moments the reflex model uses, so differences come from the technique, not the data. |
+| CNN design: 6 convolution layers with neighbours 1 to 32 samples apart, then an average over kept moments; outputs a delay and the log of its variance | Provisional | Reaches about 400 ms in each direction, covering every delay we test; the average lets it accept any segment length. |
+| CNN training: Gaussian negative log-likelihood with Adam; 100 random training-range delays per recording; batch normalisation after each convolution; 60 epochs; keep the epoch with the lowest loss on one set-aside training participant | Provisional | Maximum likelihood ties the spread to how often the network misses; the set-aside participant checks generalisation without touching the test participant. The first quick run (20 delays per recording, no batch normalisation, 30 epochs) only learned to predict the average delay, so we added examples and stabilised training. |
+
+## Comparing the techniques (04)
+
+| Decision | Status | Why |
+|---|---|---|
+| Compare only the test cases (segment and added delay) every technique estimated | Settled | Quick and full runs cover different participants; this keeps every comparison like with like. |
+| Main error-bar version per technique: 01 corrected, 02 spread + ensemble disagreement, 03 ensemble + fit sharpness | Provisional | Each is the more complete version of that technique's uncertainty; section 5 of 04 still shows every version. Revisit 03 once its error bars are tuned. |
+| Compare techniques across participants with one number per participant and a paired Wilcoxon signed-rank test (at least 6 participants) | Settled | Segments from one participant are not independent (our partner's limitations note, item 13). |
+
+## Our partner's statistical analysis (`SciML_Gaze/`)
+
+The scripts and results in `SciML_Gaze/` are our descriptive statistics of the dataset. They stand on their own:
+the experiment notebooks use their findings but do not rerun them. Her scripts name the two data folders by
+their download archive numbers:
+
+| Her name | Our name |
+|---|---|
+| archive `11673645` | `ProcessData` |
+| archive `11673717` | `ProcessData_cleaned` |
+
+We keep our own data location (`data_prep.DATA_FOLDER`) and folder names.
+
+| Her finding | How we use it | Where |
+|---|---|---|
+| A few confidence values lie outside 0 to 1 | We now also drop samples with confidence above 1 | `data_prep.usable_sample_mask` |
+| The cleaned version changes the head signals (mean change about 1.6 deg/s horizontally) and what is computed from them; eye-signal differences are rounding noise (about 10⁻¹⁴) | Supports treating the two versions as nearly interchangeable for delay estimation | Data, row 1 |
+| Over whole recordings, the eye lags the head by a median 85 ms horizontally and 13 ms vertically at confidence 0.3, falling to 17 ms and 3 ms at confidence 0.9 | Independent support for our finding that the apparent lag depends on which moments are included, and is larger horizontally; our calibration-routine setting removes it | `investigations/lag_15ms` |
+| Synthetic delays are recovered within 10 ms in about 99% of cases only after subtracting each recording's own starting lag, which needs the unshifted recording ("oracle-assisted") | Our calibration-routine setting recovers added delays without that subtraction (mean error +0.4 ms) | Notebook 01 |
+| Correlation peak width measures ambiguity, not statistically meaningful uncertainty; held-out evaluation and uncertainty checks were outstanding | These are exactly what our Bayesian error bars, coverage checks and leave-one-participant-out folds provide | Notebooks 01-04 |
+| Her worst synthetic failures are vertical, in recordings P2-T2, P8-T2, P11-T2 and P22-T3 | Recordings to check first for our large everyday-activity misses | Open question 2 |
+| The labels built into the recordings ({0, 1, 4}) and the hand labels ({0-5}) do not line up; labeller agreement κ ≈ 0.74 | Not used by the three techniques; matters for the parked classification extensions | Set aside for later |
+| 20 participants in the data versus 19 in the paper; 13 recordings lack head-drift data | Noted for the report; we do not use the head-drift fields | Report |
 
 ## Set aside for later
 
@@ -63,6 +98,6 @@ The settings themselves live in `data_prep.py`, section 1.
 ## Open questions
 
 1. **The 15 ms in everyday activity.** It comes from everyday moments the simple reflex model does not describe, not from the data or our code (`investigations/lag_15ms`). For now we use the calibration routine; decide how to treat the shift when we switch back to everyday activity for the final report.
-2. **Large misses.** About 1 in 5 reflex-model estimates from everyday activity misses by more than 50 ms. Check which segments these are.
+2. **Large misses.** About 1 in 5 reflex-model estimates from everyday activity misses by more than 50 ms. Check which segments these are, starting with the recordings where our partner's synthetic tests failed (P2-T2, P8-T2, P11-T2, P22-T3).
 3. **Data version.** `ProcessData` or `ProcessData_cleaned`. No difference so far.
 4. **Coverage gap.** On the calibration routine our corrected 95% error bars reach 84% coverage, slipping as segments get longer. Try a correction that accounts for resemblance between leftovers beyond the next sample.

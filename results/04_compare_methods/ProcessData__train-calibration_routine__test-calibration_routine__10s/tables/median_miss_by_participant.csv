@@ -1,0 +1,5 @@
+participant,"CNN, predicted spread + ensemble disagreement",cross-correlation (authors),"neural operator, ensemble + fit sharpness","reflex model, corrected error bars"
+1.0,33.62,4.11,16.11,4.08
+2.0,74.12,1.99,6.07,1.93
+3.0,50.74,5.38,6.64,3.74
+6.0,66.17,1.99,7.72,1.74

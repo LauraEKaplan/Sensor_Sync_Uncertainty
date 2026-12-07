@@ -1,0 +1,15 @@
+notebook,technique,delay_range,estimates,mean_error_ms,median_absolute_error_ms,mean_absolute_error_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms
+01_physics_vor_fit,cross-correlation (authors),inside training range,103,0.158,3.043,4.365,,
+01_physics_vor_fit,cross-correlation (authors),outside training range,121,0.49,2.985,4.43,,
+01_physics_vor_fit,"reflex model, corrected error bars",inside training range,103,0.316,3.117,3.985,0.854,12.3
+01_physics_vor_fit,"reflex model, corrected error bars",outside training range,121,0.395,2.902,4.28,0.835,11.0
+01_physics_vor_fit,"reflex model, naive error bars",inside training range,103,0.316,3.117,3.985,0.194,2.4
+01_physics_vor_fit,"reflex model, naive error bars",outside training range,121,0.395,2.902,4.28,0.215,2.2
+02_cnn_offset,"CNN, predicted spread + ensemble disagreement",inside training range,103,-1.167,12.021,18.374,0.864,67.884
+02_cnn_offset,"CNN, predicted spread + ensemble disagreement",outside training range,121,6.514,115.234,137.816,0.132,86.19
+02_cnn_offset,"CNN, predicted spread only",inside training range,103,-1.167,12.021,18.374,0.806,58.442
+02_cnn_offset,"CNN, predicted spread only",outside training range,121,6.514,115.234,137.816,0.017,56.976
+03_neural_operator,"neural operator, ensemble + fit sharpness",inside training range,103,-2.309,10.079,9.929,1.0,119.4
+03_neural_operator,"neural operator, ensemble + fit sharpness",outside training range,121,-1.629,9.752,10.161,1.0,120.7
+03_neural_operator,"neural operator, ensemble disagreement only",inside training range,103,-2.309,10.079,9.929,0.544,18.952
+03_neural_operator,"neural operator, ensemble disagreement only",outside training range,121,-1.629,9.752,10.161,0.529,20.745

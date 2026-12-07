@@ -1,0 +1,9 @@
+technique,delay_range,estimates,mean_error_ms,median_absolute_error_ms,mean_absolute_error_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms,setting
+"reflex model, corrected error bars",inside training range,666,-0.287,3.619,6.113,0.827,15.85,"calibration routine, 10 s"
+"reflex model, corrected error bars",outside training range,796,-0.215,3.624,6.207,0.803,15.05,"calibration routine, 10 s"
+"CNN, predicted spread + ensemble disagreement",inside training range,103,-1.167,12.021,18.374,0.864,67.884,"calibration routine, 10 s"
+"CNN, predicted spread + ensemble disagreement",outside training range,121,6.514,115.234,137.816,0.132,86.19,"calibration routine, 10 s"
+"neural operator, ensemble + fit sharpness",inside training range,103,-2.309,10.079,9.929,1.0,119.4,"calibration routine, 10 s"
+"neural operator, ensemble + fit sharpness",outside training range,121,-1.629,9.752,10.161,1.0,120.7,"calibration routine, 10 s"
+"reflex model, corrected error bars",inside training range,470,-40.934,16.403,42.36,0.76,82.85,"everyday, 30 s"
+"reflex model, corrected error bars",outside training range,564,-37.511,16.691,38.012,0.766,81.2,"everyday, 30 s"

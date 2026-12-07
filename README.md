@@ -24,7 +24,7 @@ We add delays we know to the head signal and compare three techniques for recove
 Two follow-up questions are set aside for later: how much misalignment hurts gaze-event
 classification, and whether a classifier that knows the sync uncertainty can recover the loss.
 
-> Work in progress: notebook 01 runs end to end; 02 and 03 are outlined.
+> Work in progress: all notebooks run end to end. 01 has a full run; 02 and 03 have quick runs and are being tuned.
 
 > **Temporary restriction for the preliminary report.** Our current runs train and test only on the
 > eye tracker's calibration routine (about 12 minutes of usable data instead of about 150), with
@@ -40,10 +40,12 @@ classification, and whether a classifier that knows the sync uncertainty can rec
 | `shared_scoring.py` | Shared scoring and the four standard figures every technique gets |
 | `00_data_audit.ipynb` | A first look at the data: what we can use, and the authors' own delays |
 | `01_physics_vor_fit.ipynb` | Technique 1: the authors' cross-correlation, then the reflex model with error bars |
-| `02_cnn_offset.ipynb` | Technique 2: a learned network (outline) |
-| `03_neural_operator.ipynb` | Technique 3: a neural operator (outline) |
+| `02_cnn_offset.ipynb` | Technique 2: a learned network (CNN) with an ensemble for error bars |
+| `03_neural_operator.ipynb` | Technique 3: a Fourier neural operator with an ensemble for error bars |
 | `04_compare_methods.ipynb` | All three side by side, and whether the evidence supports our hypothesis |
 | `DECISIONS.md` | Every choice we made, why, and whether it is final |
+| `SciML_Gaze/` | Our descriptive statistics of the dataset (scripts and results); findings we use are listed in `DECISIONS.md` |
+| `investigations/` | Side checks, kept apart from the main code (for example, where the apparent 15 ms lag comes from) |
 
 The notebooks run in order. Each technique saves its estimates in the same format, and 04 compares them:
 
