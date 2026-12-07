@@ -52,6 +52,7 @@ The settings themselves live in `data_prep.py`, section 1.
 | Decision | Status | Why |
 |---|---|---|
 | Hold out one participant at a time (1, 2, 3, 6, 8, 9, 12, 16, 17, 22) | Settled | Same participants as the Gaze-in-Wild authors, for comparability. |
+| Frame the techniques as process-based (01), purely data-driven (02) and hybrid (03) | Settled | The three modelling routes in our course notes. Two caveats for the report: 02 and 03 differ both in what is learned and in how the delay is read out (predicted directly vs found by search), and each technique uses a different kind of error bar. |
 | Report both kinds of uncertainty for the CNN (02): its predicted spread alone, and that spread plus the disagreement across an ensemble of 3 networks | Provisional | The predicted spread captures noise in the data (aleatoric); the ensemble disagreement adds what the models do not know (epistemic). Keeping both shows what the disagreement adds, like the naive and corrected error bars in 01. |
 | CNN input: the same segments and kept moments as 01, as 5 rows (4 velocities + kept-moments row); unkept moments set to 0 | Provisional | The CNN then sees exactly the moments the reflex model uses, so differences come from the technique, not the data. |
 | CNN design: 6 convolution layers with neighbours 1 to 32 samples apart, then an average over kept moments; outputs a delay and the log of its variance | Provisional | Reaches about 400 ms in each direction, covering every delay we test; the average lets it accept any segment length. |

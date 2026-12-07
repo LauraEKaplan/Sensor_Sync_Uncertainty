@@ -21,6 +21,8 @@ We add delays we know to the head signal and compare three techniques for recove
 2. **A learned network** (CNN) that reads the delay from the signals
 3. **A neural operator** that learns how eye motion cancels head motion
 
+These follow the three modelling routes in our course notes: process-based (1), purely data-driven (2) and hybrid (3).
+
 Two follow-up questions are set aside for later: how much misalignment hurts gaze-event
 classification, and whether a classifier that knows the sync uncertainty can recover the loss.
 
