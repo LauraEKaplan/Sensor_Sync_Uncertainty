@@ -1,4 +1,4 @@
 technique,coverage_inside,coverage_outside,coverage_drop_outside,width_inside_ms,width_outside_ms,median_miss_inside_ms,median_miss_outside_ms
-"reflex model, corrected error bars",0.854,0.835,0.02,12.3,11.0,3.117,2.902
-"CNN, predicted spread + ensemble disagreement",0.864,0.132,0.732,67.884,86.19,12.021,115.234
-"neural operator, ensemble + fit sharpness",1.0,1.0,0.0,119.4,120.7,10.079,9.752
+"reflex model, corrected error bars",0.826,0.808,0.018,12.0,11.7,3.093,2.866
+"CNN, predicted spread + ensemble disagreement",0.949,0.011,0.937,36.211,59.595,4.947,85.311
+"neural operator, ensemble + fit sharpness",0.863,0.854,0.01,16.1,15.6,2.898,3.319
