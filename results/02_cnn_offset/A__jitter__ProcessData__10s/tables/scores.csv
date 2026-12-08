@@ -1,0 +1,5 @@
+technique,delay_range,estimates,mean_error_ms,median_miss_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms
+"CNN, predicted spread + ensemble disagreement",large (beyond training),471,-286.936,234.854,0.193,88.161
+"CNN, predicted spread + ensemble disagreement",typical (seen in training),110,1.8,4.975,0.982,49.569
+"CNN, predicted spread only",large (beyond training),471,-286.936,234.854,0.091,26.314
+"CNN, predicted spread only",typical (seen in training),110,1.8,4.975,0.973,41.789

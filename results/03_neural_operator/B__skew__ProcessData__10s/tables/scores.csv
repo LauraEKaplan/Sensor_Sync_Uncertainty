@@ -1,0 +1,5 @@
+technique,delay_range,estimates,mean_error_ms,median_miss_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms
+"neural operator, ensemble + fit sharpness",large (beyond training),6388,-11.704,24.244,0.825,132.6
+"neural operator, ensemble + fit sharpness",typical (seen in training),1318,26.401,23.797,0.811,112.75
+"neural operator, ensemble disagreement only",large (beyond training),6388,-11.704,24.244,0.399,27.887
+"neural operator, ensemble disagreement only",typical (seen in training),1318,26.401,23.797,0.417,30.427

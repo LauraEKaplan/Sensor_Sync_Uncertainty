@@ -1,0 +1,25 @@
+condition,desync_type,delay_range,learned_technique,median_miss_difference_ms,coverage_learner,coverage_equation
+A,jitter,large (beyond training),"CNN, predicted spread + ensemble disagreement",232.198,0.193,0.722
+A,jitter,large (beyond training),"neural operator, ensemble + fit sharpness",0.126,0.839,0.722
+A,jitter,typical (seen in training),"CNN, predicted spread + ensemble disagreement",2.68,0.982,0.873
+A,jitter,typical (seen in training),"neural operator, ensemble + fit sharpness",-0.72,0.936,0.873
+A,offset,large (beyond training),"CNN, predicted spread + ensemble disagreement",218.983,0.241,0.797
+A,offset,large (beyond training),"neural operator, ensemble + fit sharpness",0.21,0.854,0.797
+A,offset,typical (seen in training),"CNN, predicted spread + ensemble disagreement",2.946,0.981,0.888
+A,offset,typical (seen in training),"neural operator, ensemble + fit sharpness",-0.722,0.907,0.888
+A,skew,large (beyond training),"CNN, predicted spread + ensemble disagreement",183.243,0.312,0.815
+A,skew,large (beyond training),"neural operator, ensemble + fit sharpness",-0.117,0.865,0.815
+A,skew,typical (seen in training),"CNN, predicted spread + ensemble disagreement",3.235,0.975,0.843
+A,skew,typical (seen in training),"neural operator, ensemble + fit sharpness",-0.18,0.893,0.843
+B,jitter,large (beyond training),"CNN, predicted spread + ensemble disagreement",488.29,0.024,0.87
+B,jitter,large (beyond training),"neural operator, ensemble + fit sharpness",6.409,0.815,0.87
+B,jitter,typical (seen in training),"CNN, predicted spread + ensemble disagreement",-10.626,0.959,0.903
+B,jitter,typical (seen in training),"neural operator, ensemble + fit sharpness",1.984,0.844,0.903
+B,offset,large (beyond training),"CNN, predicted spread + ensemble disagreement",476.738,0.026,0.88
+B,offset,large (beyond training),"neural operator, ensemble + fit sharpness",5.567,0.822,0.88
+B,offset,typical (seen in training),"CNN, predicted spread + ensemble disagreement",-6.635,0.94,0.917
+B,offset,typical (seen in training),"neural operator, ensemble + fit sharpness",8.514,0.822,0.917
+B,skew,large (beyond training),"CNN, predicted spread + ensemble disagreement",383.423,0.163,0.882
+B,skew,large (beyond training),"neural operator, ensemble + fit sharpness",6.673,0.825,0.882
+B,skew,typical (seen in training),"CNN, predicted spread + ensemble disagreement",-10.829,0.937,0.889
+B,skew,typical (seen in training),"neural operator, ensemble + fit sharpness",4.1,0.811,0.889

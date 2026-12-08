@@ -1,0 +1,7 @@
+technique,delay_range,estimates,mean_error_ms,median_miss_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms
+cross-correlation (authors),large (beyond training),1098,-0.558,3.552,,
+cross-correlation (authors),typical (seen in training),224,-0.157,2.395,,
+"reflex equation, corrected error bars",large (beyond training),1098,-0.537,3.601,0.786,14.9
+"reflex equation, corrected error bars",typical (seen in training),224,-0.122,2.478,0.893,15.75
+"reflex equation, naive error bars",large (beyond training),1098,-0.537,3.601,0.239,2.7
+"reflex equation, naive error bars",typical (seen in training),224,-0.122,2.478,0.312,2.8

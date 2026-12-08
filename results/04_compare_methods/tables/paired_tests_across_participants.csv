@@ -1,0 +1,37 @@
+condition,desync_type,technique_a,technique_b,participants,median_difference_ms,p_value
+A,jitter,"CNN, predicted spread + ensemble disagreement",cross-correlation (authors),10,121.3618,0.002
+A,jitter,"CNN, predicted spread + ensemble disagreement","neural operator, ensemble + fit sharpness",10,120.7582,0.002
+A,jitter,"CNN, predicted spread + ensemble disagreement","reflex equation, corrected error bars",10,121.3529,0.002
+A,jitter,cross-correlation (authors),"neural operator, ensemble + fit sharpness",10,-0.297,0.6953
+A,jitter,cross-correlation (authors),"reflex equation, corrected error bars",10,-0.0089,1.0
+A,jitter,"neural operator, ensemble + fit sharpness","reflex equation, corrected error bars",10,0.3766,0.8457
+A,offset,"CNN, predicted spread + ensemble disagreement",cross-correlation (authors),10,129.6211,0.002
+A,offset,"CNN, predicted spread + ensemble disagreement","neural operator, ensemble + fit sharpness",10,131.2179,0.002
+A,offset,"CNN, predicted spread + ensemble disagreement","reflex equation, corrected error bars",10,129.6333,0.002
+A,offset,cross-correlation (authors),"neural operator, ensemble + fit sharpness",10,-0.5164,0.625
+A,offset,cross-correlation (authors),"reflex equation, corrected error bars",10,-0.0279,0.9219
+A,offset,"neural operator, ensemble + fit sharpness","reflex equation, corrected error bars",10,0.5717,0.625
+A,skew,"CNN, predicted spread + ensemble disagreement",cross-correlation (authors),10,95.0598,0.002
+A,skew,"CNN, predicted spread + ensemble disagreement","neural operator, ensemble + fit sharpness",10,96.7167,0.002
+A,skew,"CNN, predicted spread + ensemble disagreement","reflex equation, corrected error bars",10,95.1552,0.002
+A,skew,cross-correlation (authors),"neural operator, ensemble + fit sharpness",10,-0.066,1.0
+A,skew,cross-correlation (authors),"reflex equation, corrected error bars",10,0.0426,0.2754
+A,skew,"neural operator, ensemble + fit sharpness","reflex equation, corrected error bars",10,0.1164,0.7695
+B,jitter,"CNN, predicted spread + ensemble disagreement",cross-correlation (authors),10,367.5483,0.002
+B,jitter,"CNN, predicted spread + ensemble disagreement","neural operator, ensemble + fit sharpness",10,351.232,0.002
+B,jitter,"CNN, predicted spread + ensemble disagreement","reflex equation, corrected error bars",10,367.3979,0.002
+B,jitter,cross-correlation (authors),"neural operator, ensemble + fit sharpness",10,-4.2449,0.0645
+B,jitter,cross-correlation (authors),"reflex equation, corrected error bars",10,-0.1504,0.4316
+B,jitter,"neural operator, ensemble + fit sharpness","reflex equation, corrected error bars",10,4.3714,0.2754
+B,offset,"CNN, predicted spread + ensemble disagreement",cross-correlation (authors),10,376.9212,0.002
+B,offset,"CNN, predicted spread + ensemble disagreement","neural operator, ensemble + fit sharpness",10,373.7079,0.002
+B,offset,"CNN, predicted spread + ensemble disagreement","reflex equation, corrected error bars",10,375.8127,0.002
+B,offset,cross-correlation (authors),"neural operator, ensemble + fit sharpness",10,-8.3259,0.0488
+B,offset,cross-correlation (authors),"reflex equation, corrected error bars",10,-0.6052,0.1934
+B,offset,"neural operator, ensemble + fit sharpness","reflex equation, corrected error bars",10,6.5736,0.1055
+B,skew,"CNN, predicted spread + ensemble disagreement",cross-correlation (authors),10,290.4556,0.002
+B,skew,"CNN, predicted spread + ensemble disagreement","neural operator, ensemble + fit sharpness",10,276.9203,0.002
+B,skew,"CNN, predicted spread + ensemble disagreement","reflex equation, corrected error bars",10,290.5197,0.002
+B,skew,cross-correlation (authors),"neural operator, ensemble + fit sharpness",10,-7.568,0.0488
+B,skew,cross-correlation (authors),"reflex equation, corrected error bars",10,-0.425,0.625
+B,skew,"neural operator, ensemble + fit sharpness","reflex equation, corrected error bars",10,6.4255,0.1055

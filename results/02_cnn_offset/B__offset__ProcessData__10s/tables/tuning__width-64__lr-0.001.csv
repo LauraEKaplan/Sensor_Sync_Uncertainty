@@ -1,0 +1,2 @@
+layer_width,learning_rate,best_validation_loss,best_epoch
+64,0.001,-0.7412940263748169,8

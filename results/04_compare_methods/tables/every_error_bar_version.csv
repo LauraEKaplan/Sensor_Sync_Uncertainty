@@ -1,0 +1,85 @@
+condition,desync_type,technique,delay_range,estimates,mean_error_ms,median_miss_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms
+A,jitter,"CNN, predicted spread + ensemble disagreement",large (beyond training),471,-286.936,234.854,0.193,88.161
+A,jitter,"CNN, predicted spread + ensemble disagreement",typical (seen in training),110,1.8,4.975,0.982,49.569
+A,jitter,"CNN, predicted spread only",large (beyond training),471,-286.936,234.854,0.091,26.314
+A,jitter,"CNN, predicted spread only",typical (seen in training),110,1.8,4.975,0.973,41.789
+A,jitter,cross-correlation (authors),large (beyond training),471,0.228,2.642,,
+A,jitter,cross-correlation (authors),typical (seen in training),110,-1.33,2.347,,
+A,jitter,"neural operator, ensemble + fit sharpness",large (beyond training),471,0.425,2.782,0.839,14.9
+A,jitter,"neural operator, ensemble + fit sharpness",typical (seen in training),110,-0.534,1.575,0.936,13.8
+A,jitter,"neural operator, ensemble disagreement only",large (beyond training),471,0.425,2.782,0.323,3.046
+A,jitter,"neural operator, ensemble disagreement only",typical (seen in training),110,-0.534,1.575,0.464,3.17
+A,jitter,"reflex equation, corrected error bars",large (beyond training),471,0.347,2.655,0.722,9.4
+A,jitter,"reflex equation, corrected error bars",typical (seen in training),110,-1.187,2.295,0.873,9.75
+A,jitter,"reflex equation, naive error bars",large (beyond training),471,0.347,2.655,0.263,2.2
+A,jitter,"reflex equation, naive error bars",typical (seen in training),110,-1.187,2.295,0.227,2.2
+A,offset,"CNN, predicted spread + ensemble disagreement",large (beyond training),474,-294.085,221.524,0.241,103.302
+A,offset,"CNN, predicted spread + ensemble disagreement",typical (seen in training),107,1.074,5.328,0.981,52.648
+A,offset,"CNN, predicted spread only",large (beyond training),474,-294.085,221.524,0.08,26.379
+A,offset,"CNN, predicted spread only",typical (seen in training),107,1.074,5.328,0.963,44.911
+A,offset,cross-correlation (authors),large (beyond training),474,0.064,2.659,,
+A,offset,cross-correlation (authors),typical (seen in training),107,-0.577,2.153,,
+A,offset,"neural operator, ensemble + fit sharpness",large (beyond training),474,0.31,2.75,0.854,14.2
+A,offset,"neural operator, ensemble + fit sharpness",typical (seen in training),107,-0.608,1.66,0.907,16.9
+A,offset,"neural operator, ensemble disagreement only",large (beyond training),474,0.31,2.75,0.346,3.143
+A,offset,"neural operator, ensemble disagreement only",typical (seen in training),107,-0.608,1.66,0.458,2.909
+A,offset,"reflex equation, corrected error bars",large (beyond training),474,0.182,2.54,0.797,11.65
+A,offset,"reflex equation, corrected error bars",typical (seen in training),107,-0.515,2.382,0.888,11.8
+A,offset,"reflex equation, naive error bars",large (beyond training),474,0.182,2.54,0.268,2.4
+A,offset,"reflex equation, naive error bars",typical (seen in training),107,-0.515,2.382,0.318,2.3
+A,skew,"CNN, predicted spread + ensemble disagreement",large (beyond training),465,-276.335,185.852,0.312,107.512
+A,skew,"CNN, predicted spread + ensemble disagreement",typical (seen in training),121,3.304,5.937,0.975,53.34
+A,skew,"CNN, predicted spread only",large (beyond training),465,-276.335,185.852,0.133,30.027
+A,skew,"CNN, predicted spread only",typical (seen in training),121,3.304,5.937,0.95,45.994
+A,skew,cross-correlation (authors),large (beyond training),465,-0.137,2.703,,
+A,skew,cross-correlation (authors),typical (seen in training),121,1.013,2.806,,
+A,skew,"neural operator, ensemble + fit sharpness",large (beyond training),465,0.075,2.491,0.865,14.7
+A,skew,"neural operator, ensemble + fit sharpness",typical (seen in training),121,1.02,2.523,0.893,14.5
+A,skew,"neural operator, ensemble disagreement only",large (beyond training),465,0.075,2.491,0.394,3.367
+A,skew,"neural operator, ensemble disagreement only",typical (seen in training),121,1.02,2.523,0.397,3.343
+A,skew,"reflex equation, corrected error bars",large (beyond training),465,-0.033,2.608,0.815,11.5
+A,skew,"reflex equation, corrected error bars",typical (seen in training),121,0.982,2.702,0.843,11.8
+A,skew,"reflex equation, naive error bars",large (beyond training),465,-0.033,2.608,0.258,2.3
+A,skew,"reflex equation, naive error bars",typical (seen in training),121,0.982,2.702,0.223,2.4
+B,jitter,"CNN, predicted spread + ensemble disagreement",large (beyond training),6166,-479.318,506.38,0.024,110.371
+B,jitter,"CNN, predicted spread + ensemble disagreement",typical (seen in training),1532,-5.28,8.271,0.959,49.407
+B,jitter,"CNN, predicted spread only",large (beyond training),6166,-479.318,506.38,0.019,73.276
+B,jitter,"CNN, predicted spread only",typical (seen in training),1532,-5.28,8.271,0.922,43.272
+B,jitter,cross-correlation (authors),large (beyond training),6166,-34.472,17.193,,
+B,jitter,cross-correlation (authors),typical (seen in training),1532,-0.52,17.77,,
+B,jitter,"neural operator, ensemble + fit sharpness",large (beyond training),6166,-16.959,24.498,0.815,126.1
+B,jitter,"neural operator, ensemble + fit sharpness",typical (seen in training),1532,41.487,20.881,0.844,134.35
+B,jitter,"neural operator, ensemble disagreement only",large (beyond training),6166,-16.959,24.498,0.396,26.448
+B,jitter,"neural operator, ensemble disagreement only",typical (seen in training),1532,41.487,20.881,0.414,26.735
+B,jitter,"reflex equation, corrected error bars",large (beyond training),6166,-34.602,18.089,0.87,190.75
+B,jitter,"reflex equation, corrected error bars",typical (seen in training),1532,-2.988,18.897,0.903,161.95
+B,jitter,"reflex equation, naive error bars",large (beyond training),6166,-34.602,18.089,0.151,10.7
+B,jitter,"reflex equation, naive error bars",typical (seen in training),1532,-2.988,18.897,0.148,10.9
+B,offset,"CNN, predicted spread + ensemble disagreement",large (beyond training),6318,-480.105,495.217,0.026,106.574
+B,offset,"CNN, predicted spread + ensemble disagreement",typical (seen in training),1374,-3.768,9.014,0.94,48.432
+B,offset,"CNN, predicted spread only",large (beyond training),6318,-480.105,495.217,0.022,74.363
+B,offset,"CNN, predicted spread only",typical (seen in training),1374,-3.768,9.014,0.908,41.71
+B,offset,cross-correlation (authors),large (beyond training),6318,-33.889,17.582,,
+B,offset,cross-correlation (authors),typical (seen in training),1374,8.17,15.367,,
+B,offset,"neural operator, ensemble + fit sharpness",large (beyond training),6318,-11.137,24.047,0.822,120.3
+B,offset,"neural operator, ensemble + fit sharpness",typical (seen in training),1374,48.199,24.163,0.822,183.55
+B,offset,"neural operator, ensemble disagreement only",large (beyond training),6318,-11.137,24.047,0.403,28.069
+B,offset,"neural operator, ensemble disagreement only",typical (seen in training),1374,48.199,24.163,0.434,29.578
+B,offset,"reflex equation, corrected error bars",large (beyond training),6318,-35.507,18.479,0.88,194.5
+B,offset,"reflex equation, corrected error bars",typical (seen in training),1374,1.872,15.649,0.917,174.9
+B,offset,"reflex equation, naive error bars",large (beyond training),6318,-35.507,18.479,0.149,10.6
+B,offset,"reflex equation, naive error bars",typical (seen in training),1374,1.872,15.649,0.172,10.1
+B,skew,"CNN, predicted spread + ensemble disagreement",large (beyond training),6388,-412.682,400.993,0.163,148.18
+B,skew,"CNN, predicted spread + ensemble disagreement",typical (seen in training),1318,-0.883,8.867,0.937,53.67
+B,skew,"CNN, predicted spread only",large (beyond training),6388,-412.682,400.993,0.148,110.418
+B,skew,"CNN, predicted spread only",typical (seen in training),1318,-0.883,8.867,0.892,44.457
+B,skew,cross-correlation (authors),large (beyond training),6388,-34.206,16.677,,
+B,skew,cross-correlation (authors),typical (seen in training),1318,-4.235,18.174,,
+B,skew,"neural operator, ensemble + fit sharpness",large (beyond training),6388,-11.704,24.244,0.825,132.6
+B,skew,"neural operator, ensemble + fit sharpness",typical (seen in training),1318,26.401,23.797,0.811,112.75
+B,skew,"neural operator, ensemble disagreement only",large (beyond training),6388,-11.704,24.244,0.399,27.887
+B,skew,"neural operator, ensemble disagreement only",typical (seen in training),1318,26.401,23.797,0.417,30.427
+B,skew,"reflex equation, corrected error bars",large (beyond training),6388,-36.249,17.57,0.882,197.7
+B,skew,"reflex equation, corrected error bars",typical (seen in training),1318,-4.379,19.697,0.889,170.4
+B,skew,"reflex equation, naive error bars",large (beyond training),6388,-36.249,17.57,0.159,10.4
+B,skew,"reflex equation, naive error bars",typical (seen in training),1318,-4.379,19.697,0.143,10.7
