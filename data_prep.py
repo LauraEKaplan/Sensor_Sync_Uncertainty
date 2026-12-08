@@ -358,6 +358,15 @@ def cut_into_segments(recording: pd.DataFrame, error: dict) -> list:
 # 7. Participant folds
 # =============================================================================
 
+def tuning_split(recordings: pd.DataFrame) -> dict:
+    """Participants used to choose the learned techniques' settings: those never held out for testing.
+
+    The last 3 validate; the rest train. Test participants are never used for tuning.
+    """
+    never_tested = sorted(set(recordings.participant) - set(HELD_OUT_PARTICIPANTS))
+    return {"training_participants": never_tested[:-3], "validation_participants": never_tested[-3:]}
+
+
 def make_participant_folds(recordings: pd.DataFrame) -> list:
     """Leave-one-participant-out folds: each held-out participant is tested by a model trained on the others."""
     participants = sorted(recordings.participant.unique().tolist())

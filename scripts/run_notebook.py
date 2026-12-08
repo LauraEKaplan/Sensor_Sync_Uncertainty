@@ -25,6 +25,8 @@ parser.add_argument("notebook")
 parser.add_argument("--condition", choices=["A", "B"])
 parser.add_argument("--desync", choices=["offset", "skew", "jitter"])
 parser.add_argument("--quick", action="store_true", help="four participants only")
+parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
+                    help="change a setting line in the notebook, e.g. --set LEARNING_RATE=0.003")
 arguments = parser.parse_args()
 
 notebook_path = Path(arguments.notebook)
@@ -38,6 +40,9 @@ if arguments.condition:
     replacements.append((r'^data_prep\.CONDITION = "[AB]"', f'data_prep.CONDITION = "{arguments.condition}"'))
 if arguments.desync:
     replacements.append((r'^data_prep\.DESYNC_TYPE = "\w+"', f'data_prep.DESYNC_TYPE = "{arguments.desync}"'))
+for setting in arguments.set:
+    name, value = setting.split("=", 1)
+    replacements.append((rf"^{re.escape(name)} = [^#\n]*", f"{name} = {value} "))
 for pattern, replacement in replacements:
     hits = [i for i, cell in enumerate(cells) if re.search(pattern, cell, flags=re.MULTILINE)]
     if not hits:
@@ -47,7 +52,7 @@ for pattern, replacement in replacements:
     cells[hits[0]] = re.sub(pattern, replacement, cells[hits[0]], count=1, flags=re.MULTILINE)
 
 print(f"Running {notebook_path.name}: condition {arguments.condition}, timing error {arguments.desync}, "
-      f"quick run {arguments.quick}", flush=True)
+      f"quick run {arguments.quick}, settings {arguments.set or 'as in the notebook'}", flush=True)
 namespace = {"__name__": "__main__"}
 for number, source in enumerate(cells, 1):
     started = time.time()
@@ -58,4 +63,8 @@ for number, source in enumerate(cells, 1):
         traceback.print_exc()
         sys.exit(1)
     print(f"cell {number}/{len(cells)} done ({time.time() - started:.1f} s)", flush=True)
-print("all cells done", flush=True)
+    if namespace.get("STOP_AFTER_THIS_CELL"):          # e.g. a tuning run stops after training
+        print("stopping here, as the notebook asked", flush=True)
+        break
+else:
+    print("all cells done", flush=True)

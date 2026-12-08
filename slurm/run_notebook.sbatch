@@ -3,7 +3,6 @@
 #SBATCH --output=outputs/slurm-%j.out
 #SBATCH --error=outputs/slurm-%j.err
 #SBATCH --partition=gpu
-#SBATCH --gres=gpu:a100:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=12:00:00
@@ -13,10 +12,12 @@
 # Run one notebook for one condition and one kind of timing error.
 #
 # Usage (from the repository folder):
-#   sbatch --export=ALL,NOTEBOOK=02_cnn_offset.ipynb,CONDITION=B,DESYNC=skew slurm/run_notebook.sbatch
-#   add QUICK=1 for a quick run (four participants)
+#   sbatch --gres=gpu:1 --export=ALL,NOTEBOOK=02_cnn_offset.ipynb,CONDITION=B,DESYNC=skew slurm/run_notebook.sbatch
+#   --gres=gpu:1 asks for any free GPU (02, 03); 01, 00 and 04 need no GPU: use --partition=batch instead
+#   QUICK=1 for a quick run (four participants)
+#   SETTINGS="LAYER_WIDTH=16;LEARNING_RATE=0.003" changes notebook settings (used by tuning)
 #   notebooks 00 and 04 take no CONDITION or DESYNC
-# All 18 technique runs: slurm/submit_all.sh
+# Scripts that submit groups of jobs: submit_check.sh, submit_tuning.sh, submit_all.sh
 # ============================================================================
 
 module load anaconda/2025.06.0 2>/dev/null || true
@@ -30,6 +31,8 @@ ARGUMENTS=("${NOTEBOOK:?set NOTEBOOK}")
 [ -n "${CONDITION}" ] && ARGUMENTS+=(--condition "${CONDITION}")
 [ -n "${DESYNC}" ] && ARGUMENTS+=(--desync "${DESYNC}")
 [ "${QUICK}" = "1" ] && ARGUMENTS+=(--quick)
+IFS=';' read -ra SETTING_LIST <<< "${SETTINGS}"
+for SETTING in "${SETTING_LIST[@]}"; do [ -n "${SETTING}" ] && ARGUMENTS+=(--set "${SETTING}"); done
 
 echo "================================================"
 echo "Job ID:     ${SLURM_JOB_ID}"

@@ -91,6 +91,9 @@ The technique notebooks share the same sections; only sections 5-7 (the techniqu
 4. Run 00, then 01-03 for each combination, then 04. Results are saved in
    `results/<notebook>/<condition>__<timing error>__<data version>__<segment length>/`.
 
+On the Tufts cluster, `slurm/` holds the job scripts: `submit_check.sh` (a short check), `submit_tuning.sh` (choose the
+learners' settings), then `submit_all.sh` (all 18 runs).
+
 Earlier results with a fixed set of test delays are kept in `results/archive_fixed_delays/`.
 
 ## References

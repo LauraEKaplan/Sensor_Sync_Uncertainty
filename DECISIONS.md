@@ -49,6 +49,7 @@ The settings live in `data_prep.py`, section 1.
 | Two error-bar versions each: 02 spread only / spread + ensemble disagreement; 03 ensemble disagreement only / ensemble + fit sharpness | Settled | Separates noise in the data (aleatoric) from what the models do not know (epistemic). |
 | CNN: 8 convolution layers reaching about 1.7 s, batch normalisation, average over usable moments; Gaussian maximum likelihood with Adam; 20 epochs; 50 training timing errors per recording in A, 10 in B | Provisional | Reaches every test delay; any segment length. A single-fold test showed validation improving until about epoch 15-20 (`investigations/cnn_single_fold_full_data`). B has many more segments per recording, hence fewer timing errors. |
 | Operator: Fourier neural operator, 4 layers, 64 waves, 1 s of context on each side; trained on recordings with no added delay; 35 epochs | Provisional | Can represent the reflex equation and its smoothed form plus nonlinear effects. Earlier runs stopped improving at a median of epoch 19. |
+| Choose the learners' main settings by a small search before the full runs: CNN width (16, 32, 64) × learning rate (0.0003, 0.001, 0.003); operator width (16, 24, 48) × waves kept (32, 64, 128) | Settled | A fair comparison needs tuned learners, and our course notes choose models by validation error. Tuning uses only the 10 participants never held out for testing (7 train, 3 validate), on condition B with offset, and the winners are used for all 18 runs. Epochs are still chosen by validation loss. 01 has nothing learned to tune. |
 | Ensemble of 3 per fold | Provisional | Ensemble disagreement alone was far too narrow in earlier runs; we keep it as the proposal's version. |
 
 ## Comparing the techniques (04)
@@ -59,6 +60,15 @@ The settings live in `data_prep.py`, section 1.
 | Main error-bar versions: 01 corrected, 02 spread + disagreement, 03 ensemble + fit sharpness | Provisional | The most complete version of each technique's uncertainty; 04 also shows every version. |
 | One number per participant and a paired Wilcoxon signed-rank test (at least 6 participants) | Settled | Segments from one participant are not independent (our partner's limitations note, item 13). |
 | Report typical delays (within training) and large delays (beyond training) separately | Settled | That split is where the hypothesis makes its predictions. |
+
+## Running on the Tufts cluster
+
+| Decision | Status | Why |
+|---|---|---|
+| Code, data and environment under `/cluster/tufts/panettalab/lkapla09/` (`Sensor_Sync_Uncertainty/`, `data/Gaze-in-Wild/`, `conda_envs/sensorsync`) | Settled | Follows the existing project layout there. Only `ProcessData` and `LabelData` were copied. |
+| `sensorsync` environment mirrors `sp2026` (Python 3.11, PyTorch 2.11 for CUDA 12.9) plus pandas and pyarrow | Settled | Runs on every GPU on the cluster; built by `slurm/build_environment.sbatch`. |
+| 01, 00 and 04 run on the CPU partition; 02 and 03 take any free GPU | Settled | 01 needs no GPU, and accepting any GPU shortens queue waits. |
+| Order: `submit_check.sh`, then `submit_tuning.sh`, then `submit_all.sh` | Settled | The check confirms everything works and builds the fast copies once; tuning fixes the learners' settings before the full runs. |
 
 ## Our partner's statistical analysis (`SciML_Gaze/`)
 
