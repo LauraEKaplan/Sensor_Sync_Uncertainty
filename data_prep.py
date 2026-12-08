@@ -178,10 +178,14 @@ def read_recording(participant: int, trial: int) -> pd.DataFrame:
     copy_path = _fast_copy_path(participant, trial)
     details_path = copy_path.with_suffix(".json")
     if not copy_path.exists():
+        # Write under temporary names, then rename, so jobs running at the same time never read half a file.
         recording = load_recording_from_source(participant, trial)
         copy_path.parent.mkdir(parents=True, exist_ok=True)
-        recording.to_parquet(copy_path)
-        details_path.write_text(json.dumps(recording.attrs))
+        unique = f".{os.getpid()}.tmp"
+        details_path.with_suffix(unique).write_text(json.dumps(recording.attrs))
+        os.replace(details_path.with_suffix(unique), details_path)
+        recording.to_parquet(copy_path.with_suffix(unique))
+        os.replace(copy_path.with_suffix(unique), copy_path)
     recording = pd.read_parquet(copy_path)
     recording.attrs = json.loads(details_path.read_text())
     return recording
