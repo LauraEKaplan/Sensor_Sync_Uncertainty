@@ -17,4 +17,10 @@ for WIDTH in 16 24 48; do
            slurm/run_notebook.sbatch
   done
 done
+# Operator learning rate, at the chosen width and waves (the first search used 0.001 throughout).
+for RATE in 0.0003 0.001 0.003; do
+  sbatch --partition=gpu --gres=gpu:1 --time=03:00:00 --job-name="tune03-lr${RATE}" \
+           --export=ALL,NOTEBOOK=03_neural_operator.ipynb,CONDITION=B,DESYNC=offset,SETTINGS="TUNING_RUN=True;WIDTH=16;WAVES_KEPT=64;LEARNING_RATE=${RATE};ENSEMBLE_SIZE=1" \
+           slurm/run_notebook.sbatch
+done
 squeue -u "$USER" -o "%i %j %T %M %R"

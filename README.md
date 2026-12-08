@@ -46,10 +46,13 @@ always the late one.
 | Kind | What happens |
 |---|---|
 | Offset | The streams started at different times: a constant delay [2], [3] |
-| Skew | One clock runs slightly slow, so the delay grows during a recording [2], [3] |
-| Jitter | Small random timing errors at every sample [4] |
+| Skew | One clock runs at a different rate, so the delay drifts [2], [3] |
+| Jitter | Random timing errors [4]; ours wander slowly, so the delay moves |
 
-Test delays are random, starting between 0 and 1 s. The learned techniques train only on delays up to 0.2 s,
+Every technique gives one delay per 10 s segment and assumes it is constant there. Skew and jitter make it move
+within the segment (up to about 50 ms): a stress test, since real clocks drift far less.
+
+Each test segment's true delay is random between 0 and 1 s. The learned techniques train only on delays up to 0.2 s,
 so larger delays test whether they extrapolate.
 
 **Hypothesis** (from our proposal): the equation keeps honest error bars for delays beyond the training range; the

@@ -63,16 +63,20 @@ MAX_EYE_SPEED_DEG_PER_S = 120.0
 
 # --- Desync type: what goes wrong with the timing ------------------------------------------
 #   "offset"  the head signal is late by a constant amount
-#   "skew"    the head clock runs slow, so the lateness grows steadily during a recording
-#   "jitter"  a constant offset plus small random timing errors at every sample
+#   "skew"    the head clock runs at a different rate, so the lateness drifts steadily
+#   "jitter"  the lateness wanders randomly (a random walk)
+# Every technique gives one delay per segment and assumes it is constant inside the segment. Skew and
+# jitter break that assumption: the lateness moves within each segment, around the drawn delay.
+# Realistic clocks drift too little to notice in 10 s (about 6 ms per minute), so these are stress tests.
 # The head signal is always the late one (one direction only).
 AVAILABLE_DESYNC_TYPES = ("offset", "skew", "jitter")
 DESYNC_TYPE = "offset"
 
-TEST_OFFSET_RANGE_SECONDS = (0.0, 1.0)        # starting lateness for test cases
-TRAINING_OFFSET_RANGE_SECONDS = (0.0, 0.2)    # learned techniques only see this part when training
-SKEW_RANGE_SECONDS_PER_MINUTE = (0.0, 0.02)   # skew: lateness grows by up to 20 ms per minute
-JITTER_SD_SECONDS = 0.005                     # jitter: random timing error of about 5 ms per sample
+TEST_OFFSET_RANGE_SECONDS = (0.0, 1.0)        # true delay of each test segment
+USUAL_TRAINING_RANGE_SECONDS = (0.0, 0.2)     # delays the learned techniques practise; also where we split small/large
+TRAINING_OFFSET_RANGE_SECONDS = USUAL_TRAINING_RANGE_SECONDS   # 02 can widen this to (0, 1) for the main comparison
+SKEW_RANGE_SECONDS_PER_MINUTE = (0.0, 0.3)    # skew: the lateness changes by up to 50 ms within a 10 s segment
+JITTER_WANDER_SECONDS = 0.03                  # jitter: typical size of the wander after 10 s
 TEST_TIMING_ERRORS_PER_RECORDING = 10         # random timing errors tested per recording
 
 # Every technique searches delays in this range. It reaches past both ends of the test range.
@@ -227,20 +231,22 @@ def cancellation_valid_mask(eye_velocity: np.ndarray, head_velocity: np.ndarray)
 # =============================================================================
 # 5. Timing errors
 # =============================================================================
-# A timing error describes how late the head signal is at every moment of a recording:
-#     lateness(t) = start + skew_rate × t + jitter(t)
+# A timing error describes how late the head signal is inside each segment:
+#     lateness(t) = delay + movement(t)
+# where movement is 0 for offset, a steady drift for skew and a random walk for jitter. The movement
+# starts fresh in each segment and averages to 0 over it, so every segment's true delay is the drawn delay.
 # Sign convention: lateness > 0 means the head signal arrives late: delayed_head(t) = head(t - lateness).
 
 def timing_error(start_seconds: float, skew_seconds_per_second: float = 0.0,
-                 jitter_sd_seconds: float = 0.0, seed: int = 0, number: int = 0) -> dict:
+                 jitter_wander_seconds: float = 0.0, seed: int = 0, number: int = 0) -> dict:
     return {"start_seconds": start_seconds, "skew_seconds_per_second": skew_seconds_per_second,
-            "jitter_sd_seconds": jitter_sd_seconds, "seed": seed, "number": number}
+            "jitter_wander_seconds": jitter_wander_seconds, "seed": seed, "number": number}
 
 
 def make_timing_errors(participant: int, trial: int, purpose: str, count: int) -> list:
     """Random timing errors for one recording, of the current DESYNC_TYPE.
 
-    purpose "test" draws starting lateness from TEST_OFFSET_RANGE_SECONDS; "training" from
+    purpose "test" draws the delay from TEST_OFFSET_RANGE_SECONDS; "training" from
     TRAINING_OFFSET_RANGE_SECONDS. The draws depend only on the recording and purpose, so every
     technique gets exactly the same test cases.
     """
@@ -255,31 +261,37 @@ def make_timing_errors(participant: int, trial: int, purpose: str, count: int) -
         errors.append(timing_error(
             start_seconds=float(generator.uniform(*offset_range)),
             skew_seconds_per_second=float(skew_per_minute / 60.0),
-            jitter_sd_seconds=JITTER_SD_SECONDS if DESYNC_TYPE == "jitter" else 0.0,
+            jitter_wander_seconds=JITTER_WANDER_SECONDS if DESYNC_TYPE == "jitter" else 0.0,
             seed=int(generator.integers(2**31)), number=number))
     return errors
 
 
-def lateness_over_time(error: dict, number_of_samples: int) -> np.ndarray:
-    """Lateness of the head signal (seconds) at every sample."""
+def lateness_in_window(error: dict, number_of_samples: int, segment: slice, segment_index: int = 0) -> np.ndarray:
+    """Lateness of the head signal (seconds) at every sample of one window (a segment plus its margins).
+
+    The movement (drift or wander) starts at the window's first sample and is shifted so that its
+    average over the segment is 0. Lateness never goes below 0: the head is never early.
+    """
     seconds = np.arange(number_of_samples) / SAMPLING_RATE_HZ
-    lateness = error["start_seconds"] + error["skew_seconds_per_second"] * seconds
-    if error["jitter_sd_seconds"] > 0:
-        lateness = lateness + np.random.default_rng(error["seed"]).normal(
-            0.0, error["jitter_sd_seconds"], number_of_samples)
-    return lateness
+    movement = error["skew_seconds_per_second"] * seconds
+    if error["jitter_wander_seconds"] > 0:
+        step_size = error["jitter_wander_seconds"] / np.sqrt(10 * SAMPLING_RATE_HZ)   # wander after 10 s
+        steps = np.random.default_rng([error["seed"], segment_index]).normal(0.0, step_size, number_of_samples)
+        movement = movement + np.cumsum(steps)
+    movement = movement - movement[segment].mean()
+    return np.maximum(error["start_seconds"] + movement, 0.0)
 
 
-def apply_timing_error(head_velocity: np.ndarray, lateness_seconds: np.ndarray):
-    """Make the head signal late: delayed_head(t) = head(t - lateness(t)), by interpolation.
+def apply_timing_error(head_velocity: np.ndarray, sample_numbers: np.ndarray, lateness_seconds: np.ndarray):
+    """Make the head signal late at the given samples: delayed_head(t) = head(t - lateness(t)), by interpolation.
 
     This is the only place in the project where a known timing error is created, and only the
     head signal changes. Returns (delayed_head_velocity, inside_recording).
     """
-    sample_numbers = np.arange(head_velocity.shape[0])
+    all_samples = np.arange(head_velocity.shape[0])
     source = sample_numbers - lateness_seconds * SAMPLING_RATE_HZ
-    inside_recording = (source >= 0) & (source <= sample_numbers[-1])
-    delayed = np.column_stack([np.interp(source, sample_numbers, head_velocity[:, column])
+    inside_recording = (source >= 0) & (source <= all_samples[-1])
+    delayed = np.column_stack([np.interp(source, all_samples, head_velocity[:, column])
                                for column in range(head_velocity.shape[1])])
     return delayed, inside_recording
 
@@ -299,7 +311,7 @@ def head_margin_samples() -> int:
 
 
 def cut_into_segments(recording: pd.DataFrame, error: dict) -> list:
-    """Apply a timing error to the whole recording, then cut it into equal segments.
+    """Cut a recording into equal segments and make the head signal late in each one.
 
     Each segment is a dictionary with:
         participant, trial, segment_index, timing_error_number
@@ -319,36 +331,40 @@ def cut_into_segments(recording: pd.DataFrame, error: dict) -> list:
     check_settings()
     eye_velocity = recording[["eye_horizontal_velocity", "eye_vertical_velocity"]].to_numpy()
     head_velocity = recording[["head_horizontal_velocity", "head_vertical_velocity"]].to_numpy()
-    lateness = lateness_over_time(error, len(recording))
-    delayed_head_velocity, inside_recording = apply_timing_error(head_velocity, lateness)
-
-    usable = usable_sample_mask(recording) & inside_recording
-    cancellation_valid = usable & cancellation_valid_mask(eye_velocity, delayed_head_velocity)
-    if CONDITION == "A":
-        cancellation_valid &= recording.eye_tracker_calibration_flag.to_numpy() > 0
-        learner_moments = cancellation_valid
-    else:
-        learner_moments = usable
+    confident = usable_sample_mask(recording)
+    in_calibration_exercise = recording.eye_tracker_calibration_flag.to_numpy() > 0
 
     samples_per_segment = int(round(SEGMENT_LENGTH_SECONDS * SAMPLING_RATE_HZ))
     margin = head_margin_samples()
+    segment_in_window = slice(margin, margin + samples_per_segment)
     min_selected_samples = MIN_SELECTED_SECONDS_PER_SEGMENT * SAMPLING_RATE_HZ
     segments = []
     for segment_index, first in enumerate(range(0, len(recording) - samples_per_segment + 1,
                                                 samples_per_segment)):
         piece = slice(first, first + samples_per_segment)
-        selected_sample_count = int(cancellation_valid[piece].sum())
+        window = np.clip(np.arange(first - margin, first + samples_per_segment + margin), 0, len(recording) - 1)
+        lateness = lateness_in_window(error, len(window), segment_in_window, segment_index)
+        delayed_head_in_window, inside_recording = apply_timing_error(head_velocity, window, lateness)
+        delayed_head = delayed_head_in_window[segment_in_window]
+
+        usable = confident[piece] & inside_recording[segment_in_window]
+        cancellation_valid = usable & cancellation_valid_mask(eye_velocity[piece], delayed_head)
+        if CONDITION == "A":
+            cancellation_valid &= in_calibration_exercise[piece]
+            learner_moments = cancellation_valid
+        else:
+            learner_moments = usable
+        selected_sample_count = int(cancellation_valid.sum())
         if selected_sample_count < min_selected_samples:
             continue
-        with_margin = np.clip(np.arange(first - margin, first + samples_per_segment + margin), 0, len(recording) - 1)
         segments.append({
             "participant": recording.attrs["participant"], "trial": recording.attrs["trial"],
             "segment_index": segment_index, "timing_error_number": error["number"],
-            "added_delay_seconds": float(lateness[piece].mean()),
-            "eye_velocity": eye_velocity[piece], "head_velocity": delayed_head_velocity[piece],
-            "head_velocity_with_margin": delayed_head_velocity[with_margin],
-            "usable": usable[piece], "cancellation_valid": cancellation_valid[piece],
-            "learner_moments": learner_moments[piece],
+            "added_delay_seconds": float(lateness[segment_in_window].mean()),
+            "eye_velocity": eye_velocity[piece], "head_velocity": delayed_head,
+            "head_velocity_with_margin": delayed_head_in_window,
+            "usable": usable, "cancellation_valid": cancellation_valid,
+            "learner_moments": learner_moments,
             "selected_sample_count": selected_sample_count,
         })
     return segments
@@ -383,7 +399,10 @@ def make_participant_folds(recordings: pd.DataFrame) -> list:
 
 def settings_label() -> str:
     check_settings()
-    return f"{CONDITION}__{DESYNC_TYPE}__{DATA_VERSION}__{SEGMENT_LENGTH_SECONDS:g}s"
+    label = f"{CONDITION}__{DESYNC_TYPE}__{DATA_VERSION}__{SEGMENT_LENGTH_SECONDS:g}s"
+    if tuple(TRAINING_OFFSET_RANGE_SECONDS) != USUAL_TRAINING_RANGE_SECONDS:
+        label += f"__trained_{TRAINING_OFFSET_RANGE_SECONDS[0]:g}-{TRAINING_OFFSET_RANGE_SECONDS[1]:g}s"
+    return label
 
 
 def current_settings() -> dict:

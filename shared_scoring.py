@@ -101,10 +101,9 @@ def error_bar_width_seconds(estimates: pd.DataFrame, level: float = MAIN_LEVEL) 
 
 
 def delay_range_label(added_delay_seconds: pd.Series) -> pd.Series:
-    """'typical' if the delay lies in the learned techniques' training range, otherwise 'large'."""
-    low, high = data_prep.TRAINING_OFFSET_RANGE_SECONDS
-    return added_delay_seconds.between(low, high).map({True: "typical (seen in training)",
-                                                       False: "large (beyond training)"})
+    """'small' if the delay lies in the usual training range (0-0.2 s), otherwise 'large'."""
+    low, high = data_prep.USUAL_TRAINING_RANGE_SECONDS
+    return added_delay_seconds.between(low, high).map({True: "small (0-0.2 s)", False: "large (over 0.2 s)"})
 
 
 def score_summary(estimates: pd.DataFrame, group_by: list) -> pd.DataFrame:
