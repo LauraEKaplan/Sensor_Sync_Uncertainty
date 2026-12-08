@@ -97,7 +97,7 @@ The technique notebooks share the same sections; only sections 5-7 (the techniqu
 On the Tufts cluster, `slurm/` holds the job scripts: `submit_check.sh` (a short check), `submit_tuning.sh` (choose the
 learners' settings), then `submit_all.sh` (all 18 runs). Each run saves a filled-in copy of its notebook, with figures, in its results folder.
 
-Earlier results with a fixed set of test delays are kept in `results/archive_fixed_delays/`.
+`results/README.md` maps every results folder; earlier designs are in `results/archive/`.
 
 ## References
 

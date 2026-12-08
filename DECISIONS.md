@@ -30,7 +30,7 @@ The settings live in `data_prep.py`, section 1.
 | One estimate per 10-second segment; skip segments with under 2 s of the equation's moments | Provisional | Fits inside the short calibration exercise (median 13 s) and gives many repeated checks of coverage. Every technique is tested on the same segments. |
 | Each segment carries 1 s of extra head signal beyond the largest searched delay | Settled | Lets every candidate delay be tried without losing the segment's edges. |
 | Search delays from -0.1 to 1.2 s, one sample (3.3 ms) apart | Settled | Covers every test delay with room on both sides. |
-| Save results in a separate folder per condition, timing error and data version | Settled | Reruns never overwrite other settings. Earlier fixed-delay results are in `results/archive_fixed_delays/`. |
+| Save results in a separate folder per condition, timing error and data version | Settled | Reruns never overwrite other settings. Earlier fixed-delay results are in `results/archive/fixed_delays/`. |
 
 ## Technique 01: reflex equation
 

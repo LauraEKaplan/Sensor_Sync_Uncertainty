@@ -1,0 +1,29 @@
+check,condition,timing_error,technique,delay_range,estimates,median_miss_ms,coverage_of_95_error_bar
+original run,A,offset,01 reflex equation,small (0-0.2 s),107,2.4,0.888
+original run,A,offset,01 reflex equation,large (over 0.2 s),474,2.5,0.797
+original run,A,offset,02 CNN (trained 0-0.2 s),small (0-0.2 s),107,5.3,0.981
+original run,A,offset,02 CNN (trained 0-0.2 s),large (over 0.2 s),474,221.5,0.241
+original run,A,offset,03 neural operator,small (0-0.2 s),107,1.7,0.907
+original run,A,offset,03 neural operator,large (over 0.2 s),474,2.8,0.854
+original run,B,offset,01 reflex equation,small (0-0.2 s),1374,15.6,0.917
+original run,B,offset,01 reflex equation,large (over 0.2 s),6318,18.5,0.88
+original run,B,offset,02 CNN (trained 0-0.2 s),small (0-0.2 s),1374,9.0,0.94
+original run,B,offset,02 CNN (trained 0-0.2 s),large (over 0.2 s),6318,495.2,0.026
+original run,B,offset,03 neural operator,small (0-0.2 s),1374,24.2,0.822
+original run,B,offset,03 neural operator,large (over 0.2 s),6318,24.0,0.822
+repeat with new random draws (seed 1),A,offset,01 reflex equation,small (0-0.2 s),112,2.6,0.804
+repeat with new random draws (seed 1),A,offset,01 reflex equation,large (over 0.2 s),470,2.6,0.811
+repeat with new random draws (seed 1),A,offset,02 CNN (trained 0-0.2 s),small (0-0.2 s),112,4.8,0.955
+repeat with new random draws (seed 1),A,offset,02 CNN (trained 0-0.2 s),large (over 0.2 s),470,171.1,0.277
+repeat with new random draws (seed 1),A,offset,03 neural operator,small (0-0.2 s),112,2.5,0.821
+repeat with new random draws (seed 1),A,offset,03 neural operator,large (over 0.2 s),470,2.8,0.874
+repeat with new random draws (seed 1),B,offset,01 reflex equation,small (0-0.2 s),1574,17.0,0.898
+repeat with new random draws (seed 1),B,offset,01 reflex equation,large (over 0.2 s),6122,18.5,0.883
+repeat with new random draws (seed 1),B,offset,02 CNN (trained 0-0.2 s),small (0-0.2 s),1574,9.3,0.917
+repeat with new random draws (seed 1),B,offset,02 CNN (trained 0-0.2 s),large (over 0.2 s),6122,445.8,0.049
+repeat with new random draws (seed 1),B,offset,03 neural operator,small (0-0.2 s),1574,21.0,0.829
+repeat with new random draws (seed 1),B,offset,03 neural operator,large (over 0.2 s),6122,22.9,0.825
+CNN learning rate 0.001 instead of 0.003,B,offset,01 reflex equation,small (0-0.2 s),1374,15.6,0.917
+CNN learning rate 0.001 instead of 0.003,B,offset,01 reflex equation,large (over 0.2 s),6318,18.5,0.88
+CNN learning rate 0.001 instead of 0.003,B,offset,02 CNN (trained 0-0.2 s),small (0-0.2 s),1374,8.4,0.918
+CNN learning rate 0.001 instead of 0.003,B,offset,02 CNN (trained 0-0.2 s),large (over 0.2 s),6318,494.7,0.024

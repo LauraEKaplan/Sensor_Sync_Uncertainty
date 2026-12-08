@@ -1,19 +1,25 @@
 condition,desync_type,technique,coverage_typical,width_typical_ms,median_miss_typical_ms,coverage_large,width_large_ms,median_miss_large_ms
-A,jitter,"CNN, predicted spread + ensemble disagreement",0.982,49.569,4.975,0.193,88.161,234.854
-A,jitter,"neural operator, ensemble + fit sharpness",0.936,13.8,1.575,0.839,14.9,2.782
-A,jitter,"reflex equation, corrected error bars",0.873,9.75,2.295,0.722,9.4,2.655
+A,jitter,"CNN, predicted spread + ensemble disagreement",1.0,57.419,8.126,0.178,113.505,271.089
+A,jitter,"CNN, predicted spread + ensemble disagreement (trained 0-1 s)",0.955,104.793,14.34,0.994,156.226,14.189
+A,jitter,"neural operator, ensemble + fit sharpness",0.555,15.3,8.282,0.608,16.2,6.446
+A,jitter,"reflex equation, corrected error bars",0.5,13.15,6.987,0.5,12.5,6.846
 A,offset,"CNN, predicted spread + ensemble disagreement",0.981,52.648,5.328,0.241,103.302,221.524
+A,offset,"CNN, predicted spread + ensemble disagreement (trained 0-1 s)",0.981,87.858,10.733,0.989,158.788,17.09
 A,offset,"neural operator, ensemble + fit sharpness",0.907,16.9,1.66,0.854,14.2,2.75
 A,offset,"reflex equation, corrected error bars",0.888,11.8,2.382,0.797,11.65,2.54
-A,skew,"CNN, predicted spread + ensemble disagreement",0.975,53.34,5.937,0.312,107.512,185.852
-A,skew,"neural operator, ensemble + fit sharpness",0.893,14.5,2.523,0.865,14.7,2.491
-A,skew,"reflex equation, corrected error bars",0.843,11.8,2.702,0.815,11.5,2.608
-B,jitter,"CNN, predicted spread + ensemble disagreement",0.959,49.407,8.271,0.024,110.371,506.38
-B,jitter,"neural operator, ensemble + fit sharpness",0.844,134.35,20.881,0.815,126.1,24.498
-B,jitter,"reflex equation, corrected error bars",0.903,161.95,18.897,0.87,190.75,18.089
+A,skew,"CNN, predicted spread + ensemble disagreement",0.992,53.161,6.624,0.232,87.092,219.751
+A,skew,"CNN, predicted spread + ensemble disagreement (trained 0-1 s)",0.967,84.79,10.78,0.989,149.882,18.676
+A,skew,"neural operator, ensemble + fit sharpness",0.579,14.5,7.27,0.624,15.1,6.359
+A,skew,"reflex equation, corrected error bars",0.43,11.7,6.944,0.525,11.9,6.322
+B,jitter,"CNN, predicted spread + ensemble disagreement",0.975,50.78,8.433,0.023,108.093,507.808
+B,jitter,"CNN, predicted spread + ensemble disagreement (trained 0-1 s)",0.964,86.704,11.54,0.941,113.698,19.434
+B,jitter,"neural operator, ensemble + fit sharpness",0.836,133.3,23.481,0.808,134.0,26.601
+B,jitter,"reflex equation, corrected error bars",0.873,169.0,20.27,0.862,208.6,19.723
 B,offset,"CNN, predicted spread + ensemble disagreement",0.94,48.432,9.014,0.026,106.574,495.217
+B,offset,"CNN, predicted spread + ensemble disagreement (trained 0-1 s)",0.94,93.7,14.436,0.939,109.437,19.196
 B,offset,"neural operator, ensemble + fit sharpness",0.822,183.55,24.163,0.822,120.3,24.047
 B,offset,"reflex equation, corrected error bars",0.917,174.9,15.649,0.88,194.5,18.479
-B,skew,"CNN, predicted spread + ensemble disagreement",0.937,53.67,8.867,0.163,148.18,400.993
-B,skew,"neural operator, ensemble + fit sharpness",0.811,112.75,23.797,0.825,132.6,24.244
-B,skew,"reflex equation, corrected error bars",0.889,170.4,19.697,0.882,197.7,17.57
+B,skew,"CNN, predicted spread + ensemble disagreement",0.932,50.315,8.938,0.042,95.635,444.533
+B,skew,"CNN, predicted spread + ensemble disagreement (trained 0-1 s)",0.963,83.558,13.649,0.937,111.657,18.953
+B,skew,"neural operator, ensemble + fit sharpness",0.812,112.15,23.437,0.828,149.9,24.819
+B,skew,"reflex equation, corrected error bars",0.855,173.7,20.516,0.864,201.6,17.548

@@ -1,7 +1,7 @@
 technique,delay_range,estimates,mean_error_ms,median_miss_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms
-cross-correlation (authors),large (beyond training),13422,-44.425,18.822,,
-cross-correlation (authors),typical (seen in training),2643,-9.397,19.786,,
-"reflex equation, corrected error bars",large (beyond training),13422,-46.741,20.521,0.875,276.1
-"reflex equation, corrected error bars",typical (seen in training),2643,-10.276,20.712,0.873,208.7
-"reflex equation, naive error bars",large (beyond training),13422,-46.741,20.521,0.151,11.8
-"reflex equation, naive error bars",typical (seen in training),2643,-10.276,20.712,0.151,11.3
+cross-correlation (authors),large (over 0.2 s),12884,-42.368,18.926,,
+cross-correlation (authors),small (0-0.2 s),3176,-10.133,20.886,,
+"reflex equation, corrected error bars",large (over 0.2 s),12884,-45.017,20.765,0.864,283.65
+"reflex equation, corrected error bars",small (0-0.2 s),3176,-10.907,22.361,0.842,205.3
+"reflex equation, naive error bars",large (over 0.2 s),12884,-45.017,20.765,0.151,12.0
+"reflex equation, naive error bars",small (0-0.2 s),3176,-10.907,22.361,0.133,11.6

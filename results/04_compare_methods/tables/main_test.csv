@@ -1,0 +1,2 @@
+condition,desync_type,learner,equation,participants,learner_closer_for,median_difference_ms,p_value
+B,offset,02_cnn_offset__trained_0-1s,01_physics_vor_fit,10,4,2.24,1.0
