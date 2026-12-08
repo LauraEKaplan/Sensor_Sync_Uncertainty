@@ -5,127 +5,107 @@ CS 152 Scientific ML · Final Project · Professor Abani K. Patra
 
 ## Measuring and Mitigating Multimodal Sensor Synchronization Uncertainty
 
-Wearable sensors rarely tick in perfect synchronization. When eye-tracking and head-motion
-streams drift apart by even a fraction of a second, models that combine them can
-quietly get worse.
+When two wearable sensors record the same person, their timestamps rarely line up perfectly. Models that combine
+them can quietly get worse when one stream runs late.
 
-We study this using the [Gaze-in-Wild](https://doi.org/10.1038/s41598-020-59251-5)
-dataset. During a steady fixation, the eyes counter-rotate against the head
-(the vestibulo-ocular reflex), so eye and head velocities cancel only when the two
-streams are aligned. That gives us a physical reference for timing.
+**Our question:** can a method recover how late one sensor stream is, and say honestly how sure it is, even when
+the physical link between the two streams is only partly understood?
 
-Our main question: **can we estimate the delay between the two streams, with error bars we can trust?**
-We add delays we know to the head signal and compare three techniques for recovering them:
+The usual approach needs a controlled exercise where that link is clean, and gives one number with no error bar.
+A method that works on ordinary recordings, with honest error bars, could sync or check any recording.
 
-1. **A physics-based reflex model** (one gain and one delay), starting from the authors' cross-correlation
-2. **A learned network** (CNN) that reads the delay from the signals
-3. **A neural operator** that learns how eye motion cancels head motion
+**Testbed.** We use the [Gaze-in-Wild](https://doi.org/10.1038/s41598-020-59251-5) eye-tracking and head-motion
+data [1]. When we look at a target and turn our head, a reflex turns the eyes the opposite way, so the two streams
+should mirror each other; that is the physical link. The authors already aligned the streams, so we add timing
+errors we know and check how well each technique recovers them.
 
-These follow the three modelling routes in our course notes: process-based (1), purely data-driven (2) and hybrid (3).
+> Work in progress: every notebook runs end to end; full runs of the current design are next.
 
-Two follow-up questions are set aside for later: how much misalignment hurts gaze-event
-classification, and whether a classifier that knows the sync uncertainty can recover the loss.
+## What we test
 
-> Work in progress: all notebooks run end to end. 01 has a full run; 02 and 03 have quick runs and are being tuned.
+**Three techniques**, following the three modelling routes in our course notes:
 
-> **Temporary restriction for the preliminary report.** Our current runs train and test only on the
-> eye tracker's calibration routine (about 12 minutes of usable data instead of about 150), with
-> 10-second segments, so everything runs quickly. Our hypotheses are unchanged. For the final report
-> we plan to switch back to everyday activity, which gives far more data and a stronger test of
-> extrapolation. The switch is a setting in each notebook's setup cell (see "Data settings" below).
+| | Technique | Route | How it finds the delay |
+|---|---|---|---|
+| 01 | Reflex equation (eye = -gain × head) | process-based | searches for the delay where the equation fits best |
+| 02 | Convolutional neural network (CNN) | data-driven | predicts the delay directly |
+| 03 | Fourier neural operator | hybrid | learns how eyes respond to the head, then searches like 01 |
+
+**Two conditions**, for how clean the link between the streams is:
+
+| | Condition A | Condition B |
+|---|---|---|
+| Data | The calibration exercise (eyes on a target, head moving) | Whole recordings of ordinary activity |
+| Link | The reflex equation is right | The reflex equation is only partly right |
+| Moments each technique uses | Only those the equation can use | Equation: its moments only. Learned techniques: every confident moment |
+| Role | Control: learners should match the equation | Main test: can learners beat the equation? |
+
+**Three kinds of timing error**, the main categories of clock error between sensors [2]-[4]. The head stream is
+always the late one.
+
+| Kind | What happens |
+|---|---|
+| Offset | The streams started at different times: a constant delay [2], [3] |
+| Skew | One clock runs slightly slow, so the delay grows during a recording [2], [3] |
+| Jitter | Small random timing errors at every sample [4] |
+
+Test delays are random, starting between 0 and 1 s. The learned techniques train only on delays up to 0.2 s,
+so larger delays test whether they extrapolate.
+
+**Hypothesis** (from our proposal): the equation keeps honest error bars for delays beyond the training range; the
+learned techniques are sharper within it but overconfident beyond it.
+
+**Next:** sudden jumps in the timing error (dropped data, restarts), and the impact of each kind of timing error on
+downstream models and how our estimates could mitigate it.
+
+## Words we use carefully
+
+- **Calibration:** estimating a model's parameters from data, as in our course notes (fitting the gain and delay).
+- **Coverage:** how often an error bar contains the true delay. An honest 95% error bar has 95% coverage.
 
 ## Contents
 
 | File | What it does |
 |---|---|
-| `data_prep.py` | Shared data steps: loading, choosing moments, adding known delays, segments, participant folds |
-| `shared_scoring.py` | Shared scoring and the four standard figures every technique gets |
-| `00_data_audit.ipynb` | A first look at the data: what we can use, and the authors' own delays |
-| `01_physics_vor_fit.ipynb` | Technique 1: the authors' cross-correlation, then the reflex model with error bars |
-| `02_cnn_offset.ipynb` | Technique 2: a learned network (CNN) with an ensemble for error bars |
-| `03_neural_operator.ipynb` | Technique 3: a Fourier neural operator with an ensemble for error bars |
-| `04_compare_methods.ipynb` | All three side by side, and whether the evidence supports our hypothesis |
-| `DECISIONS.md` | Every choice we made, why, and whether it is final |
-| `SciML_Gaze/` | Our descriptive statistics of the dataset (scripts and results); findings we use are listed in `DECISIONS.md` |
-| `investigations/` | Side checks, kept apart from the main code (for example, where the apparent 15 ms lag comes from) |
+| `data_prep.py` | Shared data steps: loading, choosing moments, timing errors, segments, participant folds |
+| `shared_scoring.py` | Shared scoring and the four standard figures |
+| `00_data_audit.ipynb` | A first look at the data |
+| `01_physics_vor_fit.ipynb` | Technique 01: the authors' cross-correlation, then the reflex equation with error bars |
+| `02_cnn_offset.ipynb` | Technique 02: a CNN with an ensemble for error bars |
+| `03_neural_operator.ipynb` | Technique 03: a Fourier neural operator with an ensemble for error bars |
+| `04_compare_methods.ipynb` | All techniques, conditions and timing errors side by side |
+| `DECISIONS.md` | Every choice we made and why |
+| `SciML_Gaze/` | Our descriptive statistics of the dataset |
+| `investigations/` | Side checks kept apart from the main code |
 
-The notebooks run in order. Each technique saves its estimates in the same format, and 04 compares them:
+The technique notebooks share the same sections; only sections 5-7 (the technique itself) differ:
+1 What we are trying to do · 2 Loading one recording · 3 Picking moments · 4 Adding a timing error ·
+5-7 The technique · 8 Running every test case · 9 Accuracy · 10 Honest error bars · 11 A closer look · 12 What we learned
 
-```
-data ─► 00 audit ─► 01 reflex model ──┐
-                    02 network ───────┼─► 04 compare
-                    03 operator ──────┘
-```
+## Running
 
-## Organization logic
+1. `conda env create -f environment.yml`
+2. Point `DATA_FOLDER` in `data_prep.py` (or the `GIW_DATA_FOLDER` environment variable) to the Gaze-in-Wild data.
+3. In each technique notebook's setup cell, choose `CONDITION` (`"A"` or `"B"`), `DESYNC_TYPE`
+   (`"offset"`, `"skew"` or `"jitter"`) and `QUICK_RUN` (`True` for four participants, `False` for everyone).
+4. Run 00, then 01-03 for each combination, then 04. Results are saved in
+   `results/<notebook>/<condition>__<timing error>__<data version>__<segment length>/`.
 
-The three technique notebooks share the same sections, so we can follow one step across
-all of them and see exactly where each technique differs:
+Earlier results with a fixed set of test delays are kept in `results/archive_fixed_delays/`.
 
-1. What we are trying to do
-2. Loading one recording
-3. Picking the moments where eye and head should cancel
-4. Adding a delay we know, so we can check our answers
-5. – 7. **The technique itself** (the only sections that differ)
-8. Running every segment at every added delay
-9. How close are our estimates to the delay we added?
-10. Are our error bars honest?
-11. A closer look (one extra question per technique)
-12. What we learned
+## References
 
-Results are saved to `results/<notebook>/<data settings>/` as figures, tables, and files that later notebooks read.
+[1] R. Kothari, Z. Yang, C. Kanan, R. Bailey, J. B. Pelz, and G. J. Diaz, "Gaze-in-wild: A dataset for studying
+eye and head coordination in everyday activities," *Sci. Rep.*, vol. 10, Art. no. 2539, 2020,
+doi: 10.1038/s41598-020-59251-5.
 
-## Data settings
+[2] M. Meier and C. Holz, "BMAR: Barometric and motion-based alignment and refinement for offline signal
+synchronization across devices," *Proc. ACM Interact. Mob. Wearable Ubiquitous Technol.*,
+doi: 10.1145/3596268.
 
-Set in each notebook's setup cell (defaults in `data_prep.py`, section 1):
+[3] F. Wolling, D. Kostolani, P. Trollmann, and F. Michahelles, "Impact of time discrepancies on machine learning
+performance for multi-wearable human activity recognition," in *Proc. ACM Int. Symp. Wearable Comput. (ISWC)*,
+2025, pp. 98-105, doi: 10.1145/3715071.3750419.
 
-| Setting | Options | Current |
-|---|---|---|
-| `DATA_VERSION` | `"ProcessData"`, `"ProcessData_cleaned"` | `"ProcessData"` |
-| `MOMENTS_FOR_TRAINING` (learned techniques) | `"everyday"`, `"calibration_routine"` | `"calibration_routine"` (temporary) |
-| `MOMENTS_FOR_TESTING` (every technique) | `"everyday"`, `"calibration_routine"` | `"calibration_routine"` (temporary) |
-| `SEGMENT_LENGTH_SECONDS` | any length | `10` |
-
-Each combination saves to its own results folder, for example
-`results/01_physics_vor_fit/ProcessData__train-calibration_routine__test-calibration_routine__10s/`,
-so switching never overwrites earlier results, and `04_compare_methods` only compares techniques run with the same settings.
-Every estimate also records the settings that produced it.
-
-## Words we use carefully
-
-- **Calibration** means estimating a model's parameters from data, as in our course notes.
-  Fitting the reflex model's gain and delay is calibration.
-- **Coverage** is how often an error bar contains the true value. An honest 95% error bar has 95% coverage.
-  (Our proposal called this "well-calibrated"; we use "coverage" to keep the two ideas apart.)
-- **Interpolation / extrapolation**: testing on delays inside / outside the range a learned technique trained on.
-
-## Getting started
-
-1. Create the environment: `conda env create -f environment.yml`
-2. Point `DATA_FOLDER` in `data_prep.py` to the Gaze-in-Wild data folder (the data is not stored in this repo).
-3. Run `00_data_audit.ipynb`, then the technique notebooks, then `04_compare_methods.ipynb`.
-
-## Established rules
-
-- Known delays are created in exactly one place (`data_prep.add_known_delay`), and only the head signal is shifted.
-- Delays are added to the whole recording before it is cut into segments.
-- Moments are chosen from the signals alone, never from the hand labels.
-- Learned techniques are tested on participants they never trained on, one held-out participant at a time,
-  using the same participants as the original Gaze-in-Wild study (1, 2, 3, 6, 8, 9, 12, 16, 17, 22).
-
-## Open questions
-
-See `DECISIONS.md` for the full list. The main ones right now:
-
-- Everyday activity shows an apparent 15 ms lag that the calibration routine does not (see `investigations/lag_15ms`).
-  How do we treat it when we switch back to everyday activity for the final report?
-- About 1 in 5 everyday-activity estimates misses by more than 50 ms. Which segments are these?
-- Our corrected error bars reach 84% coverage instead of 95%. Can a better correction for correlated samples close the gap?
-- Which data version is our main one: `ProcessData` or `ProcessData_cleaned`? No difference so far.
-- Which kind of error bar the learned techniques should give (noise in the data, or what the model does not know).
-
-## Reference
-
-R. Kothari, Z. Yang, C. Kanan, R. Bailey, J. B. Pelz, G. J. Diaz.
-"Gaze-in-wild: A dataset for studying eye and head coordination in everyday activities."
-*Scientific Reports* 10, 2539 (2020). doi:10.1038/s41598-020-59251-5
+[4] M. Liu, D. Geißler, S. Bian, B. Zhou, and P. Lukowicz, "Assessing the impact of sampling irregularity in time
+series data: Human activity recognition as a case study," arXiv:2501.15330, 2025.
