@@ -21,3 +21,6 @@ Thumbs.db
 
 # Old notebooks and results kept for reference (local only)
 backup_files/
+
+# Slurm job logs
+outputs/
