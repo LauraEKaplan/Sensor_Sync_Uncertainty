@@ -10,7 +10,7 @@
 
 # ============================================================================
 # Build the sensorsync conda environment on the Tufts cluster.
-# Same Python and package versions as the sp2026 environment, plus pandas and pyarrow.
+# Same Python and package versions as the sp2026 environment, plus pandas, pyarrow, nbclient and nbformat.
 # Runs as a job because Tufts asks that no software runs on the login nodes.
 #
 # Usage (from the repository folder):
@@ -34,7 +34,7 @@ set -e
 conda create -y -p "${ENVIRONMENT}" python=3.11
 "${ENVIRONMENT}/bin/pip" install --no-cache-dir --index-url https://download.pytorch.org/whl/cu129 torch==2.11.0
 "${ENVIRONMENT}/bin/pip" install --no-cache-dir numpy==2.4.3 scipy==1.17.1 matplotlib==3.10.8 tqdm==4.67.3 \
-    ipykernel==7.2.0 pandas pyarrow
+    ipykernel==7.2.0 pandas pyarrow nbclient nbformat
 "${ENVIRONMENT}/bin/python" -m ipykernel install --user --name sensorsync --display-name "Python (sensorsync)"
 "${ENVIRONMENT}/bin/python" -c "import torch, numpy, scipy, pandas, pyarrow, matplotlib; print('torch', torch.__version__, '| pandas', pandas.__version__, '| pyarrow', pyarrow.__version__)"
 
