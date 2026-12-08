@@ -36,9 +36,9 @@ errors we know and check how well each technique recovers them.
 | | Condition A | Condition B |
 |---|---|---|
 | Data | The calibration exercise (eyes on a target, head moving) | Whole recordings of ordinary activity |
-| Link | The reflex equation is right | The reflex equation is only partly right |
+| Link | The reflex equation applies by design | The reflex equation is incomplete |
 | Moments each technique uses | Only those the equation can use | Equation: its moments only. Learned techniques: every confident moment |
-| Role | Control: learners should match the equation | Main test: can learners beat the equation? |
+| Role | Control: can learners perform as well as the reflex equation? | Main test: can learners outperform the reflex equation? |
 
 **Three kinds of timing error**, the main categories of clock error between sensors [2]-[4]. The head stream is
 always the late one.

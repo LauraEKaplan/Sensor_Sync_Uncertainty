@@ -18,7 +18,7 @@ velocities and their alignment were made.
 | 2. Eye velocity rebuilt from the unfiltered eye direction | -13.7 ms | the authors' filtering is not the cause (their filters are zero-phase anyway) |
 | 3. Horizontal only / vertical only | -28.8 / -5.3 ms | mostly a horizontal effect |
 | 4. Change during a recording | about -2 ms per minute, spread on both sides of 0 | no clear drift |
-| 5. The authors' method (eye vs head speed, calibration routine) | -0.6 ms | their alignment is right where they measured it |
+| 5. The authors' method (eye vs head speed, calibration routine) | -0.6 ms | their alignment is accurate where they measured it |
 | 6. Our reflex fit inside / outside the calibration routine | -0.5 / -16.8 ms | **the shift only appears in everyday activity** |
 | 7. `ProcessData_cleaned` instead | -13.5 ms | the data version is not the cause |
 

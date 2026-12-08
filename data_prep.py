@@ -49,9 +49,9 @@ SAMPLING_RATE_HZ = 300
 MIN_EYE_TRACKER_CONFIDENCE = 0.3      # below this we do not trust the eye position (same as the authors)
 
 # --- Condition: how clean the link between eye and head is ----------------------------
-#   "A"  the calibration exercise only (eyes on a target, head moving): the reflex equation is right.
+#   "A"  the calibration exercise only (eyes on a target, head moving): the reflex equation applies by design.
 #        Every technique uses only the moments the equation can use.
-#   "B"  whole recordings of ordinary activity: the equation is only partly right.
+#   "B"  whole recordings of ordinary activity: the reflex equation is incomplete.
 #        The equation (01) still uses only its moments; the learners (02, 03) may use every
 #        moment the eye tracker is confident about.
 AVAILABLE_CONDITIONS = ("A", "B")

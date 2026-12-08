@@ -9,7 +9,7 @@ What we measure
     Accuracy   how far the estimated delay is from the delay we added
     Coverage   how often an error bar contains the delay we added
                (a 95% error bar should contain it 95% of the time)
-    Width      how wide the error bars are (narrower is better, but only if coverage is right)
+    Width      how wide the error bars are (narrower is better, but only if coverage is near 95%)
 
 In our course notes, "calibration" means estimating a model's parameters from data. We call
 the property of honest error bars "coverage" to keep the two ideas apart.
