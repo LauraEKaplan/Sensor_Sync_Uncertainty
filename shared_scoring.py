@@ -135,7 +135,7 @@ def _delay_bin_ms(added_delay_seconds: pd.Series) -> pd.Series:
 def _shade_training_range(axis, show: bool) -> None:
     if show:
         low, high = np.array(data_prep.USUAL_TRAINING_RANGE_SECONDS) * 1000
-        axis.axvspan(low, high, color="0.92", zorder=0, label="0-0.2 s: the only delays the usual learners practise")
+        axis.axvspan(low, high, color="0.92", zorder=0, label="0-0.2 s: the only delays the usual learners practice")
 
 
 def plot_accuracy(estimates: pd.DataFrame, show_training_range: bool = False):

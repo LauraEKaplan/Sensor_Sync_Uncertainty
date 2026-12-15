@@ -105,9 +105,13 @@ with client.setup_kernel():
     else:
         print("all cells done", flush=True)
 
-    # Save the filled-in copy with this run's results (00 and 04 have no settings folder).
+    # Save the filled-in copy with this run's results. 00 and 04 have no settings folder; 05 onwards
+    # (impact and mitigation) cover every condition themselves, and keep quick runs in a separate folder.
     results_folder = notebook_path.parent / "results" / notebook_path.stem
-    if not notebook_path.name.startswith(("00", "04")):
+    if notebook_path.name[:2] >= "05":
+        if arguments.quick:
+            results_folder = results_folder / "quick_run"
+    elif not notebook_path.name.startswith(("00", "04")):
         try:
             results_folder = results_folder / ask_kernel(client, "data_prep.settings_label()")
         except CellExecutionError:                       # failed before the settings were read

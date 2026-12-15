@@ -78,6 +78,7 @@ downstream models and how our estimates could mitigate it.
 | `03_neural_operator.ipynb` | Technique 03: a Fourier neural operator with an ensemble for error bars |
 | `04_compare_methods.ipynb` | All techniques, conditions and timing errors side by side |
 | `DECISIONS.md` | Every choice we made and why |
+| `WRITEUP_NOTES.md` | Points to demonstrate in the write-up |
 | `SciML_Gaze/` | Our descriptive statistics of the dataset |
 | `investigations/` | Side checks kept apart from the main code |
 

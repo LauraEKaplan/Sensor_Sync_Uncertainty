@@ -73,7 +73,7 @@ AVAILABLE_DESYNC_TYPES = ("offset", "skew", "jitter")
 DESYNC_TYPE = "offset"
 
 TEST_OFFSET_RANGE_SECONDS = (0.0, 1.0)        # true delay of each test segment
-USUAL_TRAINING_RANGE_SECONDS = (0.0, 0.2)     # delays the learned techniques practise; also where we split small/large
+USUAL_TRAINING_RANGE_SECONDS = (0.0, 0.2)     # delays the learned techniques practice; also where we split small/large
 TRAINING_OFFSET_RANGE_SECONDS = USUAL_TRAINING_RANGE_SECONDS   # 02 can widen this to (0, 1) for the main comparison
 SKEW_RANGE_SECONDS_PER_MINUTE = (0.0, 0.3)    # skew: the lateness changes by up to 50 ms within a 10 s segment
 JITTER_WANDER_SECONDS = 0.03                  # jitter: typical size of the wander after 10 s
