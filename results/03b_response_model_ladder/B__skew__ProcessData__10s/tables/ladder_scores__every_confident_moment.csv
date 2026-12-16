@@ -1,0 +1,11 @@
+technique,delay_range,estimates,mean_error_ms,median_miss_ms,coverage_of_95_error_bar,median_95_error_bar_width_ms
+ladder 0: gain (reflex equation),large (over 0.2 s),6052,-116.511,122.59,0.945,1199.7
+ladder 0: gain (reflex equation),small (0-0.2 s),1652,131.838,124.139,0.947,1230.65
+ladder 1: gain + time constant (Eq. 2),large (over 0.2 s),6052,-108.575,93.76,0.946,1183.65
+ladder 1: gain + time constant (Eq. 2),small (0-0.2 s),1652,122.082,108.76,0.947,1225.8
+ladder 2a: learned linear filter,large (over 0.2 s),6052,-11.488,38.515,0.852,757.2
+ladder 2a: learned linear filter,small (0-0.2 s),1652,69.598,34.673,0.828,819.0
+ladder 2b: learned linear filter x gain,large (over 0.2 s),6052,-8.949,40.26,0.84,1142.1
+ladder 2b: learned linear filter x gain,small (0-0.2 s),1652,75.012,35.608,0.848,1151.55
+ladder 3: Fourier neural operator,large (over 0.2 s),6052,-11.54,24.819,0.828,149.9
+ladder 3: Fourier neural operator,small (0-0.2 s),1652,24.674,23.437,0.812,112.15

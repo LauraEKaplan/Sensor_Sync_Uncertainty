@@ -1,0 +1,43 @@
+estimator,desync_type,strategy,median_kappa,lower_quartile,upper_quartile
+"CNN, trained 0-1 s",jitter,corrected with the estimate,0.664,0.612,0.707
+"CNN, trained 0-1 s",jitter,corrected with the true delay,0.667,0.618,0.706
+"CNN, trained 0-1 s",jitter,error-bar rule,0.663,0.613,0.707
+"CNN, trained 0-1 s",jitter,eye only,0.595,0.532,0.66
+"CNN, trained 0-1 s",jitter,"late head, uncorrected",0.571,0.518,0.631
+"CNN, trained 0-1 s",jitter,learned weighting,0.646,0.607,0.69
+"CNN, trained 0-1 s",jitter,"same training, no error bar",0.65,0.625,0.681
+"CNN, trained 0-1 s",offset,corrected with the estimate,0.664,0.612,0.706
+"CNN, trained 0-1 s",offset,corrected with the true delay,0.668,0.618,0.706
+"CNN, trained 0-1 s",offset,error-bar rule,0.664,0.613,0.703
+"CNN, trained 0-1 s",offset,eye only,0.595,0.532,0.66
+"CNN, trained 0-1 s",offset,"late head, uncorrected",0.574,0.507,0.622
+"CNN, trained 0-1 s",offset,learned weighting,0.644,0.612,0.687
+"CNN, trained 0-1 s",offset,"same training, no error bar",0.65,0.627,0.68
+"CNN, trained 0-1 s",skew,corrected with the estimate,0.666,0.612,0.707
+"CNN, trained 0-1 s",skew,corrected with the true delay,0.666,0.617,0.707
+"CNN, trained 0-1 s",skew,error-bar rule,0.666,0.612,0.707
+"CNN, trained 0-1 s",skew,eye only,0.595,0.532,0.66
+"CNN, trained 0-1 s",skew,"late head, uncorrected",0.579,0.521,0.627
+"CNN, trained 0-1 s",skew,learned weighting,0.645,0.609,0.689
+"CNN, trained 0-1 s",skew,"same training, no error bar",0.651,0.626,0.681
+reflex equation,jitter,corrected with the estimate,0.649,0.61,0.704
+reflex equation,jitter,corrected with the true delay,0.667,0.618,0.706
+reflex equation,jitter,error-bar rule,0.614,0.563,0.695
+reflex equation,jitter,eye only,0.595,0.532,0.66
+reflex equation,jitter,"late head, uncorrected",0.571,0.518,0.631
+reflex equation,jitter,learned weighting,0.623,0.596,0.679
+reflex equation,jitter,"same training, no error bar",0.637,0.618,0.675
+reflex equation,offset,corrected with the estimate,0.649,0.611,0.699
+reflex equation,offset,corrected with the true delay,0.668,0.618,0.706
+reflex equation,offset,error-bar rule,0.617,0.565,0.694
+reflex equation,offset,eye only,0.595,0.532,0.66
+reflex equation,offset,"late head, uncorrected",0.574,0.507,0.622
+reflex equation,offset,learned weighting,0.624,0.594,0.681
+reflex equation,offset,"same training, no error bar",0.639,0.621,0.676
+reflex equation,skew,corrected with the estimate,0.65,0.612,0.701
+reflex equation,skew,corrected with the true delay,0.666,0.617,0.707
+reflex equation,skew,error-bar rule,0.617,0.567,0.695
+reflex equation,skew,eye only,0.595,0.532,0.66
+reflex equation,skew,"late head, uncorrected",0.579,0.521,0.627
+reflex equation,skew,learned weighting,0.624,0.594,0.678
+reflex equation,skew,"same training, no error bar",0.639,0.62,0.676

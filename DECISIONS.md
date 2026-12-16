@@ -61,6 +61,18 @@ The settings live in `data_prep.py`, section 1.
 | One number per participant and a paired Wilcoxon signed-rank test (at least 6 participants) | Settled | Segments from one participant are not independent (our partner's limitations note, item 13). |
 | Report typical delays (within training) and large delays (beyond training) separately | Settled | That split is where the hypothesis makes its predictions. |
 
+## Impact and mitigation (05, 06) and the response-model ladder (03b)
+
+| Decision | Status | Why |
+|---|---|---|
+| Gaze-event classes: fixation (codes 1 and 5), pursuit (2), saccade (3); unlabelled (0) and blinks (4) not scored; sample-level Cohen's kappa with each labeller of a recording weighted equally | Settled | The authors' own classes and metric (Kothari et al. 2020, Table 5; their labeller code maps the numbers). |
+| One small dilated CNN for gaze events, identical for eye only and eye + head; class weights by rarity; best epoch by validation loss | Settled | Any difference between the two models comes from the head signal. Aligned kappa 0.51-0.74 per participant, in line with the authors' 0.54-0.63. |
+| Folds: each of the 10 held-out participants tested in turn; validation participant taken in turn from the 6 labelled participants never tested | Settled | Same test participants as notebooks 02-03, so 06 can use their delay estimates. All 10 held-out participants have labels. |
+| 05 main question (chosen before running): the delay at which eye + head falls to eye only, with an offset | Settled | One number tells us how accurate the delay estimates need to be. Result: median 312 ms (231-390 ms from resampling participants); 2 of 10 participants gain nothing from the head even aligned. |
+| 06 test cases: the delay estimators' own test segments in condition B (delays 0-1 s) | Settled | The estimates and error bars already exist for exactly these segments. |
+| 06 main question (chosen before running): learned weighting vs correcting with the CNN's estimate, condition B, offset, Wilcoxon over 10 participants | Settled | Result: 4 of 10, median -0.012 kappa, p = 0.23. A control trained the same way without the error-bar input scored about the same (-0.009), so the error bar adds nothing for this classifier. |
+| 03b ladder: each step changes only the response model inside notebook 01's search and error bars | Settled | Shows what each added piece of complexity buys. Run with the equation's moments and with every confident moment (the operator's moments in condition B). |
+
 ## Running on the Tufts cluster
 
 | Decision | Status | Why |
