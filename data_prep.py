@@ -75,6 +75,7 @@ DESYNC_TYPE = "offset"
 TEST_OFFSET_RANGE_SECONDS = (0.0, 1.0)        # true delay of each test segment
 USUAL_TRAINING_RANGE_SECONDS = (0.0, 0.2)     # delays the learned techniques practice; also where we split small/large
 TRAINING_OFFSET_RANGE_SECONDS = USUAL_TRAINING_RANGE_SECONDS   # 02 can widen this to (0, 1) for the main comparison
+LEARNERS_USE_EQUATION_MOMENTS = False   # True: in condition B too, learned techniques use only the equation's moments (03b comparison)
 SKEW_RANGE_SECONDS_PER_MINUTE = (0.0, 0.3)    # skew: the lateness changes by up to 50 ms within a 10 s segment
 JITTER_WANDER_SECONDS = 0.03                  # jitter: typical size of the wander after 10 s
 TEST_TIMING_ERRORS_PER_RECORDING = 10         # random timing errors tested per recording
@@ -353,7 +354,7 @@ def cut_into_segments(recording: pd.DataFrame, error: dict) -> list:
             cancellation_valid &= in_calibration_exercise[piece]
             learner_moments = cancellation_valid
         else:
-            learner_moments = usable
+            learner_moments = cancellation_valid if LEARNERS_USE_EQUATION_MOMENTS else usable
         selected_sample_count = int(cancellation_valid.sum())
         if selected_sample_count < min_selected_samples:
             continue
@@ -402,6 +403,8 @@ def settings_label() -> str:
     label = f"{CONDITION}__{DESYNC_TYPE}__{DATA_VERSION}__{SEGMENT_LENGTH_SECONDS:g}s"
     if tuple(TRAINING_OFFSET_RANGE_SECONDS) != USUAL_TRAINING_RANGE_SECONDS:
         label += f"__trained_{TRAINING_OFFSET_RANGE_SECONDS[0]:g}-{TRAINING_OFFSET_RANGE_SECONDS[1]:g}s"
+    if LEARNERS_USE_EQUATION_MOMENTS and CONDITION == "B":
+        label += "__equation_moments"
     return label
 
 
