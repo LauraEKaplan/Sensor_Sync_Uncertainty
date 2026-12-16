@@ -1,0 +1,10 @@
+desync_type,strategy,cnn_higher_for,median_difference_kappa,p_value
+offset,corrected with the estimate,7 of 10,0.0035,0.131
+offset,error-bar rule,8 of 10,0.0362,0.01
+offset,learned weighting,8 of 10,0.0172,0.037
+skew,corrected with the estimate,8 of 10,0.0037,0.084
+skew,error-bar rule,8 of 10,0.038,0.01
+skew,learned weighting,7 of 10,0.0173,0.027
+jitter,corrected with the estimate,7 of 10,0.006,0.027
+jitter,error-bar rule,8 of 10,0.0399,0.01
+jitter,learned weighting,8 of 10,0.0132,0.02

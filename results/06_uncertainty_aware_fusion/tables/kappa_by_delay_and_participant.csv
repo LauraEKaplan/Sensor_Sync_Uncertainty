@@ -1,0 +1,547 @@
+estimator,delay_range_s,participant,strategy,kappa
+"CNN, trained 0-1 s",0-0.1,1,eye only,0.6398155596034982
+"CNN, trained 0-1 s",0-0.1,1,"late head, uncorrected",0.6751839023842642
+"CNN, trained 0-1 s",0-0.1,1,corrected with the estimate,0.6533313983001016
+"CNN, trained 0-1 s",0-0.1,1,corrected with the true delay,0.6480448793650537
+"CNN, trained 0-1 s",0-0.1,1,error-bar rule,0.6533313983001016
+"CNN, trained 0-1 s",0-0.1,1,learned weighting,0.6999908108961681
+"CNN, trained 0-1 s",0-0.1,1,"same training, no error bar",0.6779475133323344
+"CNN, trained 0-1 s",0-0.1,2,eye only,0.6079360567747045
+"CNN, trained 0-1 s",0-0.1,2,"late head, uncorrected",0.6952314022289692
+"CNN, trained 0-1 s",0-0.1,2,corrected with the estimate,0.6940812403193373
+"CNN, trained 0-1 s",0-0.1,2,corrected with the true delay,0.6933567942768034
+"CNN, trained 0-1 s",0-0.1,2,error-bar rule,0.6907870094231282
+"CNN, trained 0-1 s",0-0.1,2,learned weighting,0.6657003901428944
+"CNN, trained 0-1 s",0-0.1,2,"same training, no error bar",0.6588956108910851
+"CNN, trained 0-1 s",0-0.1,3,eye only,0.5443850922250189
+"CNN, trained 0-1 s",0-0.1,3,"late head, uncorrected",0.6379525959263246
+"CNN, trained 0-1 s",0-0.1,3,corrected with the estimate,0.6367555233569246
+"CNN, trained 0-1 s",0-0.1,3,corrected with the true delay,0.624882916101293
+"CNN, trained 0-1 s",0-0.1,3,error-bar rule,0.6490210366154314
+"CNN, trained 0-1 s",0-0.1,3,learned weighting,0.6332914735708883
+"CNN, trained 0-1 s",0-0.1,3,"same training, no error bar",0.6230266559429491
+"CNN, trained 0-1 s",0-0.1,6,eye only,0.7222120515766296
+"CNN, trained 0-1 s",0-0.1,6,"late head, uncorrected",0.7110199482739792
+"CNN, trained 0-1 s",0-0.1,6,corrected with the estimate,0.7033648201088114
+"CNN, trained 0-1 s",0-0.1,6,corrected with the true delay,0.6837453529635733
+"CNN, trained 0-1 s",0-0.1,6,error-bar rule,0.7082003302378812
+"CNN, trained 0-1 s",0-0.1,6,learned weighting,0.729856228410562
+"CNN, trained 0-1 s",0-0.1,6,"same training, no error bar",0.7650351193926603
+"CNN, trained 0-1 s",0-0.1,8,eye only,0.7465622613328338
+"CNN, trained 0-1 s",0-0.1,8,"late head, uncorrected",0.8130801385542092
+"CNN, trained 0-1 s",0-0.1,8,corrected with the estimate,0.8159203778719846
+"CNN, trained 0-1 s",0-0.1,8,corrected with the true delay,0.8188928875852861
+"CNN, trained 0-1 s",0-0.1,8,error-bar rule,0.8159203778719846
+"CNN, trained 0-1 s",0-0.1,8,learned weighting,0.7963526462953927
+"CNN, trained 0-1 s",0-0.1,8,"same training, no error bar",0.789433817948462
+"CNN, trained 0-1 s",0-0.1,9,eye only,0.5442823771787484
+"CNN, trained 0-1 s",0-0.1,9,"late head, uncorrected",0.6007561397381337
+"CNN, trained 0-1 s",0-0.1,9,corrected with the estimate,0.6040910948782215
+"CNN, trained 0-1 s",0-0.1,9,corrected with the true delay,0.6038699938647345
+"CNN, trained 0-1 s",0-0.1,9,error-bar rule,0.6030143196481015
+"CNN, trained 0-1 s",0-0.1,9,learned weighting,0.6208616035322451
+"CNN, trained 0-1 s",0-0.1,9,"same training, no error bar",0.6277165059542091
+"CNN, trained 0-1 s",0-0.1,12,eye only,0.7223516000956174
+"CNN, trained 0-1 s",0-0.1,12,"late head, uncorrected",0.7295565350871308
+"CNN, trained 0-1 s",0-0.1,12,corrected with the estimate,0.7197762466148523
+"CNN, trained 0-1 s",0-0.1,12,corrected with the true delay,0.7255273388359971
+"CNN, trained 0-1 s",0-0.1,12,error-bar rule,0.7214902930420193
+"CNN, trained 0-1 s",0-0.1,12,learned weighting,0.6953598319721679
+"CNN, trained 0-1 s",0-0.1,12,"same training, no error bar",0.7107246028068068
+"CNN, trained 0-1 s",0-0.1,16,eye only,0.6073138482455185
+"CNN, trained 0-1 s",0-0.1,16,"late head, uncorrected",0.6344147515544569
+"CNN, trained 0-1 s",0-0.1,16,corrected with the estimate,0.6377065996495339
+"CNN, trained 0-1 s",0-0.1,16,corrected with the true delay,0.6388418605610419
+"CNN, trained 0-1 s",0-0.1,16,error-bar rule,0.6377065996495339
+"CNN, trained 0-1 s",0-0.1,16,learned weighting,0.6089758941124577
+"CNN, trained 0-1 s",0-0.1,16,"same training, no error bar",0.5833939799173057
+"CNN, trained 0-1 s",0-0.1,17,eye only,0.6289575666709024
+"CNN, trained 0-1 s",0-0.1,17,"late head, uncorrected",0.7161776126155368
+"CNN, trained 0-1 s",0-0.1,17,corrected with the estimate,0.6993601304485962
+"CNN, trained 0-1 s",0-0.1,17,corrected with the true delay,0.7066117301030033
+"CNN, trained 0-1 s",0-0.1,17,error-bar rule,0.6993601304485962
+"CNN, trained 0-1 s",0-0.1,17,learned weighting,0.6680967882441636
+"CNN, trained 0-1 s",0-0.1,17,"same training, no error bar",0.6615302877215614
+"CNN, trained 0-1 s",0-0.1,22,eye only,0.5632483968426235
+"CNN, trained 0-1 s",0-0.1,22,"late head, uncorrected",0.6298506092200908
+"CNN, trained 0-1 s",0-0.1,22,corrected with the estimate,0.6384825224394974
+"CNN, trained 0-1 s",0-0.1,22,corrected with the true delay,0.6279162431523295
+"CNN, trained 0-1 s",0-0.1,22,error-bar rule,0.6523540251776901
+"CNN, trained 0-1 s",0-0.1,22,learned weighting,0.6220725847230928
+"CNN, trained 0-1 s",0-0.1,22,"same training, no error bar",0.5886074892419428
+"CNN, trained 0-1 s",0.1-0.2,2,eye only,0.511067890071087
+"CNN, trained 0-1 s",0.1-0.2,2,"late head, uncorrected",0.5972233146971826
+"CNN, trained 0-1 s",0.1-0.2,2,corrected with the estimate,0.5935945881431761
+"CNN, trained 0-1 s",0.1-0.2,2,corrected with the true delay,0.5982292179884182
+"CNN, trained 0-1 s",0.1-0.2,2,error-bar rule,0.5928110195462528
+"CNN, trained 0-1 s",0.1-0.2,2,learned weighting,0.552906404366286
+"CNN, trained 0-1 s",0.1-0.2,2,"same training, no error bar",0.5428926067633315
+"CNN, trained 0-1 s",0.1-0.2,3,eye only,0.6274691465762958
+"CNN, trained 0-1 s",0.1-0.2,3,"late head, uncorrected",0.6947810192268229
+"CNN, trained 0-1 s",0.1-0.2,3,corrected with the estimate,0.6772880680240212
+"CNN, trained 0-1 s",0.1-0.2,3,corrected with the true delay,0.6781208116902246
+"CNN, trained 0-1 s",0.1-0.2,3,error-bar rule,0.6772880680240212
+"CNN, trained 0-1 s",0.1-0.2,3,learned weighting,0.6827778718126198
+"CNN, trained 0-1 s",0.1-0.2,3,"same training, no error bar",0.6719404079188198
+"CNN, trained 0-1 s",0.1-0.2,6,eye only,0.7357341416944327
+"CNN, trained 0-1 s",0.1-0.2,6,"late head, uncorrected",0.6836566170325533
+"CNN, trained 0-1 s",0.1-0.2,6,corrected with the estimate,0.7112711433169494
+"CNN, trained 0-1 s",0.1-0.2,6,corrected with the true delay,0.7074628740756306
+"CNN, trained 0-1 s",0.1-0.2,6,error-bar rule,0.7158679873305726
+"CNN, trained 0-1 s",0.1-0.2,6,learned weighting,0.7499664192493916
+"CNN, trained 0-1 s",0.1-0.2,6,"same training, no error bar",0.770531244155161
+"CNN, trained 0-1 s",0.1-0.2,8,eye only,0.4738425716257392
+"CNN, trained 0-1 s",0.1-0.2,8,"late head, uncorrected",0.5926146145072515
+"CNN, trained 0-1 s",0.1-0.2,8,corrected with the estimate,0.6413437591693665
+"CNN, trained 0-1 s",0.1-0.2,8,corrected with the true delay,0.6482463115293466
+"CNN, trained 0-1 s",0.1-0.2,8,error-bar rule,0.6413437591693665
+"CNN, trained 0-1 s",0.1-0.2,8,learned weighting,0.6437719375760201
+"CNN, trained 0-1 s",0.1-0.2,8,"same training, no error bar",0.6141362172638263
+"CNN, trained 0-1 s",0.1-0.2,9,eye only,0.5406932171439555
+"CNN, trained 0-1 s",0.1-0.2,9,"late head, uncorrected",0.5932714139350455
+"CNN, trained 0-1 s",0.1-0.2,9,corrected with the estimate,0.6072606471401936
+"CNN, trained 0-1 s",0.1-0.2,9,corrected with the true delay,0.6101137246109318
+"CNN, trained 0-1 s",0.1-0.2,9,error-bar rule,0.6072606471401936
+"CNN, trained 0-1 s",0.1-0.2,9,learned weighting,0.6269020282016335
+"CNN, trained 0-1 s",0.1-0.2,9,"same training, no error bar",0.6119839805276637
+"CNN, trained 0-1 s",0.1-0.2,12,eye only,0.7223516000956174
+"CNN, trained 0-1 s",0.1-0.2,12,"late head, uncorrected",0.7262437940806472
+"CNN, trained 0-1 s",0.1-0.2,12,corrected with the estimate,0.7247218830735322
+"CNN, trained 0-1 s",0.1-0.2,12,corrected with the true delay,0.7254926042628448
+"CNN, trained 0-1 s",0.1-0.2,12,error-bar rule,0.7291480994745707
+"CNN, trained 0-1 s",0.1-0.2,12,learned weighting,0.6949045164155254
+"CNN, trained 0-1 s",0.1-0.2,12,"same training, no error bar",0.7162813732394345
+"CNN, trained 0-1 s",0.1-0.2,16,eye only,0.5039489468349498
+"CNN, trained 0-1 s",0.1-0.2,16,"late head, uncorrected",0.5631905189451019
+"CNN, trained 0-1 s",0.1-0.2,16,corrected with the estimate,0.5807541793117083
+"CNN, trained 0-1 s",0.1-0.2,16,corrected with the true delay,0.58465926702352
+"CNN, trained 0-1 s",0.1-0.2,16,error-bar rule,0.5807541793117083
+"CNN, trained 0-1 s",0.1-0.2,16,learned weighting,0.6165045312769053
+"CNN, trained 0-1 s",0.1-0.2,16,"same training, no error bar",0.5277463534414009
+"CNN, trained 0-1 s",0.1-0.2,17,eye only,0.7368771440911175
+"CNN, trained 0-1 s",0.1-0.2,17,"late head, uncorrected",0.7005962476074388
+"CNN, trained 0-1 s",0.1-0.2,17,corrected with the estimate,0.728527344314587
+"CNN, trained 0-1 s",0.1-0.2,17,corrected with the true delay,0.7341218242152101
+"CNN, trained 0-1 s",0.1-0.2,17,error-bar rule,0.728527344314587
+"CNN, trained 0-1 s",0.1-0.2,17,learned weighting,0.7264570459825025
+"CNN, trained 0-1 s",0.1-0.2,17,"same training, no error bar",0.7364482628376156
+"CNN, trained 0-1 s",0.1-0.2,22,eye only,0.46758205713102696
+"CNN, trained 0-1 s",0.1-0.2,22,"late head, uncorrected",0.5246272747563296
+"CNN, trained 0-1 s",0.1-0.2,22,corrected with the estimate,0.5567167184957227
+"CNN, trained 0-1 s",0.1-0.2,22,corrected with the true delay,0.5605732417532254
+"CNN, trained 0-1 s",0.1-0.2,22,error-bar rule,0.5606542524304021
+"CNN, trained 0-1 s",0.1-0.2,22,learned weighting,0.5509098597692894
+"CNN, trained 0-1 s",0.1-0.2,22,"same training, no error bar",0.5108050476850143
+"CNN, trained 0-1 s",0.2-0.5,1,eye only,0.5560135740457355
+"CNN, trained 0-1 s",0.2-0.5,1,"late head, uncorrected",0.5395960381364271
+"CNN, trained 0-1 s",0.2-0.5,1,corrected with the estimate,0.6240967382091098
+"CNN, trained 0-1 s",0.2-0.5,1,corrected with the true delay,0.6323615721717448
+"CNN, trained 0-1 s",0.2-0.5,1,error-bar rule,0.6240967382091098
+"CNN, trained 0-1 s",0.2-0.5,1,learned weighting,0.6496532790703162
+"CNN, trained 0-1 s",0.2-0.5,1,"same training, no error bar",0.6274108118303539
+"CNN, trained 0-1 s",0.2-0.5,2,eye only,0.5223738765492507
+"CNN, trained 0-1 s",0.2-0.5,2,"late head, uncorrected",0.5263009210320204
+"CNN, trained 0-1 s",0.2-0.5,2,corrected with the estimate,0.6472305982855768
+"CNN, trained 0-1 s",0.2-0.5,2,corrected with the true delay,0.653661145554161
+"CNN, trained 0-1 s",0.2-0.5,2,error-bar rule,0.6472143692879646
+"CNN, trained 0-1 s",0.2-0.5,2,learned weighting,0.6209816874853943
+"CNN, trained 0-1 s",0.2-0.5,2,"same training, no error bar",0.625118327415449
+"CNN, trained 0-1 s",0.2-0.5,3,eye only,0.6274691465762958
+"CNN, trained 0-1 s",0.2-0.5,3,"late head, uncorrected",0.6293815187175116
+"CNN, trained 0-1 s",0.2-0.5,3,corrected with the estimate,0.6751148233567681
+"CNN, trained 0-1 s",0.2-0.5,3,corrected with the true delay,0.6780541928345534
+"CNN, trained 0-1 s",0.2-0.5,3,error-bar rule,0.6751148233567681
+"CNN, trained 0-1 s",0.2-0.5,3,learned weighting,0.6715797550725761
+"CNN, trained 0-1 s",0.2-0.5,3,"same training, no error bar",0.6701564261787963
+"CNN, trained 0-1 s",0.2-0.5,6,eye only,0.7461216506170929
+"CNN, trained 0-1 s",0.2-0.5,6,"late head, uncorrected",0.6508792055021043
+"CNN, trained 0-1 s",0.2-0.5,6,corrected with the estimate,0.7245742508244006
+"CNN, trained 0-1 s",0.2-0.5,6,corrected with the true delay,0.7260017510692507
+"CNN, trained 0-1 s",0.2-0.5,6,error-bar rule,0.7350615398531999
+"CNN, trained 0-1 s",0.2-0.5,6,learned weighting,0.7617794269567548
+"CNN, trained 0-1 s",0.2-0.5,6,"same training, no error bar",0.7728722434977188
+"CNN, trained 0-1 s",0.2-0.5,8,eye only,0.6556475629107121
+"CNN, trained 0-1 s",0.2-0.5,8,"late head, uncorrected",0.6029309188219896
+"CNN, trained 0-1 s",0.2-0.5,8,corrected with the estimate,0.7270236427423626
+"CNN, trained 0-1 s",0.2-0.5,8,corrected with the true delay,0.7305433172998669
+"CNN, trained 0-1 s",0.2-0.5,8,error-bar rule,0.7270236427423626
+"CNN, trained 0-1 s",0.2-0.5,8,learned weighting,0.714744051409413
+"CNN, trained 0-1 s",0.2-0.5,8,"same training, no error bar",0.669478693264137
+"CNN, trained 0-1 s",0.2-0.5,9,eye only,0.5245510845129163
+"CNN, trained 0-1 s",0.2-0.5,9,"late head, uncorrected",0.5001317263600248
+"CNN, trained 0-1 s",0.2-0.5,9,corrected with the estimate,0.6117612548797178
+"CNN, trained 0-1 s",0.2-0.5,9,corrected with the true delay,0.61240546744565
+"CNN, trained 0-1 s",0.2-0.5,9,error-bar rule,0.6117612548797178
+"CNN, trained 0-1 s",0.2-0.5,9,learned weighting,0.6224866709499042
+"CNN, trained 0-1 s",0.2-0.5,9,"same training, no error bar",0.5629849211597523
+"CNN, trained 0-1 s",0.2-0.5,12,eye only,0.6419922146508689
+"CNN, trained 0-1 s",0.2-0.5,12,"late head, uncorrected",0.6056916850939796
+"CNN, trained 0-1 s",0.2-0.5,12,corrected with the estimate,0.6536826568589029
+"CNN, trained 0-1 s",0.2-0.5,12,corrected with the true delay,0.6504084087495718
+"CNN, trained 0-1 s",0.2-0.5,12,error-bar rule,0.6628089394337614
+"CNN, trained 0-1 s",0.2-0.5,12,learned weighting,0.630000571716915
+"CNN, trained 0-1 s",0.2-0.5,12,"same training, no error bar",0.6561869111378718
+"CNN, trained 0-1 s",0.2-0.5,16,eye only,0.5517518455521199
+"CNN, trained 0-1 s",0.2-0.5,16,"late head, uncorrected",0.5084318272721262
+"CNN, trained 0-1 s",0.2-0.5,16,corrected with the estimate,0.6112497060392479
+"CNN, trained 0-1 s",0.2-0.5,16,corrected with the true delay,0.6108202237804807
+"CNN, trained 0-1 s",0.2-0.5,16,error-bar rule,0.6112497060392479
+"CNN, trained 0-1 s",0.2-0.5,16,learned weighting,0.6152489395602581
+"CNN, trained 0-1 s",0.2-0.5,16,"same training, no error bar",0.5586635751194869
+"CNN, trained 0-1 s",0.2-0.5,17,eye only,0.6554666162475924
+"CNN, trained 0-1 s",0.2-0.5,17,"late head, uncorrected",0.6492460970001368
+"CNN, trained 0-1 s",0.2-0.5,17,corrected with the estimate,0.7103200816340898
+"CNN, trained 0-1 s",0.2-0.5,17,corrected with the true delay,0.7147415348912018
+"CNN, trained 0-1 s",0.2-0.5,17,error-bar rule,0.7080683072084603
+"CNN, trained 0-1 s",0.2-0.5,17,learned weighting,0.6880882328890832
+"CNN, trained 0-1 s",0.2-0.5,17,"same training, no error bar",0.6815134869872065
+"CNN, trained 0-1 s",0.2-0.5,22,eye only,0.4807018186519523
+"CNN, trained 0-1 s",0.2-0.5,22,"late head, uncorrected",0.4274921455185504
+"CNN, trained 0-1 s",0.2-0.5,22,corrected with the estimate,0.6045479942328416
+"CNN, trained 0-1 s",0.2-0.5,22,corrected with the true delay,0.6135124106055904
+"CNN, trained 0-1 s",0.2-0.5,22,error-bar rule,0.6006008459236458
+"CNN, trained 0-1 s",0.2-0.5,22,learned weighting,0.6028084517859804
+"CNN, trained 0-1 s",0.2-0.5,22,"same training, no error bar",0.5826941366940559
+"CNN, trained 0-1 s",0.5-1,1,eye only,0.4697646836233589
+"CNN, trained 0-1 s",0.5-1,1,"late head, uncorrected",0.42101692565620163
+"CNN, trained 0-1 s",0.5-1,1,corrected with the estimate,0.5916975294052429
+"CNN, trained 0-1 s",0.5-1,1,corrected with the true delay,0.6055896986414259
+"CNN, trained 0-1 s",0.5-1,1,error-bar rule,0.5933476790392878
+"CNN, trained 0-1 s",0.5-1,1,learned weighting,0.5949399669299004
+"CNN, trained 0-1 s",0.5-1,1,"same training, no error bar",0.5743603580726943
+"CNN, trained 0-1 s",0.5-1,2,eye only,0.5306193348930419
+"CNN, trained 0-1 s",0.5-1,2,"late head, uncorrected",0.47611374417631
+"CNN, trained 0-1 s",0.5-1,2,corrected with the estimate,0.6566035610293861
+"CNN, trained 0-1 s",0.5-1,2,corrected with the true delay,0.6632744477466903
+"CNN, trained 0-1 s",0.5-1,2,error-bar rule,0.6557253264170346
+"CNN, trained 0-1 s",0.5-1,2,learned weighting,0.6328331747447336
+"CNN, trained 0-1 s",0.5-1,2,"same training, no error bar",0.6363264137432831
+"CNN, trained 0-1 s",0.5-1,3,eye only,0.6333829341552876
+"CNN, trained 0-1 s",0.5-1,3,"late head, uncorrected",0.5928380085520971
+"CNN, trained 0-1 s",0.5-1,3,corrected with the estimate,0.6794574892173069
+"CNN, trained 0-1 s",0.5-1,3,corrected with the true delay,0.6814967737089785
+"CNN, trained 0-1 s",0.5-1,3,error-bar rule,0.6794574892173069
+"CNN, trained 0-1 s",0.5-1,3,learned weighting,0.6831779510920651
+"CNN, trained 0-1 s",0.5-1,3,"same training, no error bar",0.6753933191920667
+"CNN, trained 0-1 s",0.5-1,6,eye only,0.7316506055706069
+"CNN, trained 0-1 s",0.5-1,6,"late head, uncorrected",0.6394508920700146
+"CNN, trained 0-1 s",0.5-1,6,corrected with the estimate,0.7115665341094077
+"CNN, trained 0-1 s",0.5-1,6,corrected with the true delay,0.7002587735197776
+"CNN, trained 0-1 s",0.5-1,6,error-bar rule,0.7169335591712418
+"CNN, trained 0-1 s",0.5-1,6,learned weighting,0.7386660281161462
+"CNN, trained 0-1 s",0.5-1,6,"same training, no error bar",0.773413248406994
+"CNN, trained 0-1 s",0.5-1,8,eye only,0.6715358662569537
+"CNN, trained 0-1 s",0.5-1,8,"late head, uncorrected",0.580905667831077
+"CNN, trained 0-1 s",0.5-1,8,corrected with the estimate,0.7399537304886369
+"CNN, trained 0-1 s",0.5-1,8,corrected with the true delay,0.7409875902908358
+"CNN, trained 0-1 s",0.5-1,8,error-bar rule,0.7384021472067033
+"CNN, trained 0-1 s",0.5-1,8,learned weighting,0.7235705192196762
+"CNN, trained 0-1 s",0.5-1,8,"same training, no error bar",0.6829076536095939
+"CNN, trained 0-1 s",0.5-1,9,eye only,0.5378980808181247
+"CNN, trained 0-1 s",0.5-1,9,"late head, uncorrected",0.5241826330753747
+"CNN, trained 0-1 s",0.5-1,9,corrected with the estimate,0.602832611335618
+"CNN, trained 0-1 s",0.5-1,9,corrected with the true delay,0.6080251502443745
+"CNN, trained 0-1 s",0.5-1,9,error-bar rule,0.6005969494764518
+"CNN, trained 0-1 s",0.5-1,9,learned weighting,0.6135170226968263
+"CNN, trained 0-1 s",0.5-1,9,"same training, no error bar",0.5991695457303476
+"CNN, trained 0-1 s",0.5-1,12,eye only,0.7015522977066855
+"CNN, trained 0-1 s",0.5-1,12,"late head, uncorrected",0.6336601397256169
+"CNN, trained 0-1 s",0.5-1,12,corrected with the estimate,0.723366257848384
+"CNN, trained 0-1 s",0.5-1,12,corrected with the true delay,0.7211445072524791
+"CNN, trained 0-1 s",0.5-1,12,error-bar rule,0.7185451374716951
+"CNN, trained 0-1 s",0.5-1,12,learned weighting,0.7138142908012719
+"CNN, trained 0-1 s",0.5-1,12,"same training, no error bar",0.7202754505607509
+"CNN, trained 0-1 s",0.5-1,16,eye only,0.5659477210988911
+"CNN, trained 0-1 s",0.5-1,16,"late head, uncorrected",0.49267237258460395
+"CNN, trained 0-1 s",0.5-1,16,corrected with the estimate,0.6188030395948712
+"CNN, trained 0-1 s",0.5-1,16,corrected with the true delay,0.618238828097584
+"CNN, trained 0-1 s",0.5-1,16,error-bar rule,0.6183808838775234
+"CNN, trained 0-1 s",0.5-1,16,learned weighting,0.6147818693597223
+"CNN, trained 0-1 s",0.5-1,16,"same training, no error bar",0.566432458708258
+"CNN, trained 0-1 s",0.5-1,17,eye only,0.6134248815429564
+"CNN, trained 0-1 s",0.5-1,17,"late head, uncorrected",0.595363222061027
+"CNN, trained 0-1 s",0.5-1,17,corrected with the estimate,0.701242513790781
+"CNN, trained 0-1 s",0.5-1,17,corrected with the true delay,0.7018750382626342
+"CNN, trained 0-1 s",0.5-1,17,error-bar rule,0.6855844742378595
+"CNN, trained 0-1 s",0.5-1,17,learned weighting,0.6619170274029192
+"CNN, trained 0-1 s",0.5-1,17,"same training, no error bar",0.6524511478020668
+"CNN, trained 0-1 s",0.5-1,22,eye only,0.5277538075378898
+"CNN, trained 0-1 s",0.5-1,22,"late head, uncorrected",0.44905999548371933
+"CNN, trained 0-1 s",0.5-1,22,corrected with the estimate,0.6223565548817764
+"CNN, trained 0-1 s",0.5-1,22,corrected with the true delay,0.6387074396552168
+"CNN, trained 0-1 s",0.5-1,22,error-bar rule,0.6204706406992927
+"CNN, trained 0-1 s",0.5-1,22,learned weighting,0.6269495327211687
+"CNN, trained 0-1 s",0.5-1,22,"same training, no error bar",0.5976495017103634
+reflex equation,0-0.1,1,eye only,0.6398155596034982
+reflex equation,0-0.1,1,"late head, uncorrected",0.6751839023842642
+reflex equation,0-0.1,1,corrected with the estimate,0.6584943830872785
+reflex equation,0-0.1,1,corrected with the true delay,0.6480448793650537
+reflex equation,0-0.1,1,error-bar rule,0.6534881393669503
+reflex equation,0-0.1,1,learned weighting,0.6951934547315033
+reflex equation,0-0.1,1,"same training, no error bar",0.6803710052375636
+reflex equation,0-0.1,2,eye only,0.6079360567747045
+reflex equation,0-0.1,2,"late head, uncorrected",0.6952314022289692
+reflex equation,0-0.1,2,corrected with the estimate,0.689314110996319
+reflex equation,0-0.1,2,corrected with the true delay,0.6933567942768034
+reflex equation,0-0.1,2,error-bar rule,0.6222449344949884
+reflex equation,0-0.1,2,learned weighting,0.6454001228920585
+reflex equation,0-0.1,2,"same training, no error bar",0.6523267367142708
+reflex equation,0-0.1,3,eye only,0.5443850922250189
+reflex equation,0-0.1,3,"late head, uncorrected",0.6379525959263246
+reflex equation,0-0.1,3,corrected with the estimate,0.5525869654262076
+reflex equation,0-0.1,3,corrected with the true delay,0.624882916101293
+reflex equation,0-0.1,3,error-bar rule,0.5606076468102021
+reflex equation,0-0.1,3,learned weighting,0.516429242301707
+reflex equation,0-0.1,3,"same training, no error bar",0.5649863897222556
+reflex equation,0-0.1,6,eye only,0.7222120515766296
+reflex equation,0-0.1,6,"late head, uncorrected",0.7110199482739792
+reflex equation,0-0.1,6,corrected with the estimate,0.65024019075378
+reflex equation,0-0.1,6,corrected with the true delay,0.6837453529635733
+reflex equation,0-0.1,6,error-bar rule,0.7169519583549921
+reflex equation,0-0.1,6,learned weighting,0.6781088801434616
+reflex equation,0-0.1,6,"same training, no error bar",0.7015302486026407
+reflex equation,0-0.1,8,eye only,0.7465622613328338
+reflex equation,0-0.1,8,"late head, uncorrected",0.8130801385542092
+reflex equation,0-0.1,8,corrected with the estimate,0.8239459530305012
+reflex equation,0-0.1,8,corrected with the true delay,0.8188928875852861
+reflex equation,0-0.1,8,error-bar rule,0.8229300422380923
+reflex equation,0-0.1,8,learned weighting,0.789840576041522
+reflex equation,0-0.1,8,"same training, no error bar",0.7889029401319637
+reflex equation,0-0.1,9,eye only,0.5442823771787484
+reflex equation,0-0.1,9,"late head, uncorrected",0.6007561397381337
+reflex equation,0-0.1,9,corrected with the estimate,0.6013943477970913
+reflex equation,0-0.1,9,corrected with the true delay,0.6038699938647345
+reflex equation,0-0.1,9,error-bar rule,0.5587521817236794
+reflex equation,0-0.1,9,learned weighting,0.585871897295513
+reflex equation,0-0.1,9,"same training, no error bar",0.6265785716181597
+reflex equation,0-0.1,12,eye only,0.7223516000956174
+reflex equation,0-0.1,12,"late head, uncorrected",0.7295565350871308
+reflex equation,0-0.1,12,corrected with the estimate,0.7256256432894199
+reflex equation,0-0.1,12,corrected with the true delay,0.7255273388359971
+reflex equation,0-0.1,12,error-bar rule,0.731102410246827
+reflex equation,0-0.1,12,learned weighting,0.6966244097652976
+reflex equation,0-0.1,12,"same training, no error bar",0.7150104111631321
+reflex equation,0-0.1,16,eye only,0.6073138482455185
+reflex equation,0-0.1,16,"late head, uncorrected",0.6344147515544569
+reflex equation,0-0.1,16,corrected with the estimate,0.6368746426801772
+reflex equation,0-0.1,16,corrected with the true delay,0.6388418605610419
+reflex equation,0-0.1,16,error-bar rule,0.6374618551917701
+reflex equation,0-0.1,16,learned weighting,0.6078899192463845
+reflex equation,0-0.1,16,"same training, no error bar",0.5850427531872888
+reflex equation,0-0.1,17,eye only,0.6289575666709024
+reflex equation,0-0.1,17,"late head, uncorrected",0.7161776126155368
+reflex equation,0-0.1,17,corrected with the estimate,0.701053220392142
+reflex equation,0-0.1,17,corrected with the true delay,0.7066117301030033
+reflex equation,0-0.1,17,error-bar rule,0.6642923142864541
+reflex equation,0-0.1,17,learned weighting,0.6198222517268775
+reflex equation,0-0.1,17,"same training, no error bar",0.6537373525787877
+reflex equation,0-0.1,22,eye only,0.5632483968426235
+reflex equation,0-0.1,22,"late head, uncorrected",0.6298506092200908
+reflex equation,0-0.1,22,corrected with the estimate,0.6393165203369515
+reflex equation,0-0.1,22,corrected with the true delay,0.6279162431523295
+reflex equation,0-0.1,22,error-bar rule,0.6347466567336076
+reflex equation,0-0.1,22,learned weighting,0.6239682368224965
+reflex equation,0-0.1,22,"same training, no error bar",0.580218593515277
+reflex equation,0.1-0.2,2,eye only,0.511067890071087
+reflex equation,0.1-0.2,2,"late head, uncorrected",0.5972233146971826
+reflex equation,0.1-0.2,2,corrected with the estimate,0.5978493407022529
+reflex equation,0.1-0.2,2,corrected with the true delay,0.5982292179884182
+reflex equation,0.1-0.2,2,error-bar rule,0.5487091858034789
+reflex equation,0.1-0.2,2,learned weighting,0.5239168255443519
+reflex equation,0.1-0.2,2,"same training, no error bar",0.5375363287848196
+reflex equation,0.1-0.2,3,eye only,0.6274691465762958
+reflex equation,0.1-0.2,3,"late head, uncorrected",0.6947810192268229
+reflex equation,0.1-0.2,3,corrected with the estimate,0.6328306294042009
+reflex equation,0.1-0.2,3,corrected with the true delay,0.6781208116902246
+reflex equation,0.1-0.2,3,error-bar rule,0.6470874982694503
+reflex equation,0.1-0.2,3,learned weighting,0.5969817346044506
+reflex equation,0.1-0.2,3,"same training, no error bar",0.644147588959232
+reflex equation,0.1-0.2,6,eye only,0.7357341416944327
+reflex equation,0.1-0.2,6,"late head, uncorrected",0.6836566170325533
+reflex equation,0.1-0.2,6,corrected with the estimate,0.6829287157041393
+reflex equation,0.1-0.2,6,corrected with the true delay,0.7074628740756306
+reflex equation,0.1-0.2,6,error-bar rule,0.7294432797056694
+reflex equation,0.1-0.2,6,learned weighting,0.7109277587685141
+reflex equation,0.1-0.2,6,"same training, no error bar",0.7262011979415663
+reflex equation,0.1-0.2,8,eye only,0.4738425716257392
+reflex equation,0.1-0.2,8,"late head, uncorrected",0.5926146145072515
+reflex equation,0.1-0.2,8,corrected with the estimate,0.5609216637353345
+reflex equation,0.1-0.2,8,corrected with the true delay,0.6482463115293466
+reflex equation,0.1-0.2,8,error-bar rule,0.5031963875278832
+reflex equation,0.1-0.2,8,learned weighting,0.5711662395610791
+reflex equation,0.1-0.2,8,"same training, no error bar",0.551215901859861
+reflex equation,0.1-0.2,9,eye only,0.5406932171439555
+reflex equation,0.1-0.2,9,"late head, uncorrected",0.5932714139350455
+reflex equation,0.1-0.2,9,corrected with the estimate,0.6044345147831494
+reflex equation,0.1-0.2,9,corrected with the true delay,0.6101137246109318
+reflex equation,0.1-0.2,9,error-bar rule,0.5493814517979481
+reflex equation,0.1-0.2,9,learned weighting,0.5815134103894923
+reflex equation,0.1-0.2,9,"same training, no error bar",0.6165213980745616
+reflex equation,0.1-0.2,12,eye only,0.7223516000956174
+reflex equation,0.1-0.2,12,"late head, uncorrected",0.7262437940806472
+reflex equation,0.1-0.2,12,corrected with the estimate,0.7277546865569695
+reflex equation,0.1-0.2,12,corrected with the true delay,0.7254926042628448
+reflex equation,0.1-0.2,12,error-bar rule,0.7326619057535493
+reflex equation,0.1-0.2,12,learned weighting,0.6951718124558683
+reflex equation,0.1-0.2,12,"same training, no error bar",0.7113324112283603
+reflex equation,0.1-0.2,16,eye only,0.5039489468349498
+reflex equation,0.1-0.2,16,"late head, uncorrected",0.5631905189451019
+reflex equation,0.1-0.2,16,corrected with the estimate,0.5810190336009032
+reflex equation,0.1-0.2,16,corrected with the true delay,0.58465926702352
+reflex equation,0.1-0.2,16,error-bar rule,0.510284110418959
+reflex equation,0.1-0.2,16,learned weighting,0.6302956337056498
+reflex equation,0.1-0.2,16,"same training, no error bar",0.5318153388920879
+reflex equation,0.1-0.2,17,eye only,0.7368771440911175
+reflex equation,0.1-0.2,17,"late head, uncorrected",0.7005962476074388
+reflex equation,0.1-0.2,17,corrected with the estimate,0.7249925381323361
+reflex equation,0.1-0.2,17,corrected with the true delay,0.7341218242152101
+reflex equation,0.1-0.2,17,error-bar rule,0.7262913941538971
+reflex equation,0.1-0.2,17,learned weighting,0.7075430418580877
+reflex equation,0.1-0.2,17,"same training, no error bar",0.7199666857760101
+reflex equation,0.1-0.2,22,eye only,0.46758205713102696
+reflex equation,0.1-0.2,22,"late head, uncorrected",0.5246272747563296
+reflex equation,0.1-0.2,22,corrected with the estimate,0.5505279160134153
+reflex equation,0.1-0.2,22,corrected with the true delay,0.5605732417532254
+reflex equation,0.1-0.2,22,error-bar rule,0.5078193622225016
+reflex equation,0.1-0.2,22,learned weighting,0.5507244993664968
+reflex equation,0.1-0.2,22,"same training, no error bar",0.5045656288736239
+reflex equation,0.2-0.5,1,eye only,0.5560135740457355
+reflex equation,0.2-0.5,1,"late head, uncorrected",0.5395960381364271
+reflex equation,0.2-0.5,1,corrected with the estimate,0.6332864228217217
+reflex equation,0.2-0.5,1,corrected with the true delay,0.6323615721717448
+reflex equation,0.2-0.5,1,error-bar rule,0.5720435159375701
+reflex equation,0.2-0.5,1,learned weighting,0.6261328262587631
+reflex equation,0.2-0.5,1,"same training, no error bar",0.6292260904184739
+reflex equation,0.2-0.5,2,eye only,0.5223738765492507
+reflex equation,0.2-0.5,2,"late head, uncorrected",0.5263009210320204
+reflex equation,0.2-0.5,2,corrected with the estimate,0.6489186771749462
+reflex equation,0.2-0.5,2,corrected with the true delay,0.653661145554161
+reflex equation,0.2-0.5,2,error-bar rule,0.58393103018006
+reflex equation,0.2-0.5,2,learned weighting,0.6016402974542996
+reflex equation,0.2-0.5,2,"same training, no error bar",0.6224494091143467
+reflex equation,0.2-0.5,3,eye only,0.6274691465762958
+reflex equation,0.2-0.5,3,"late head, uncorrected",0.6293815187175116
+reflex equation,0.2-0.5,3,corrected with the estimate,0.6407047594399666
+reflex equation,0.2-0.5,3,corrected with the true delay,0.6780541928345534
+reflex equation,0.2-0.5,3,error-bar rule,0.6345595024112216
+reflex equation,0.2-0.5,3,learned weighting,0.6072786656417519
+reflex equation,0.2-0.5,3,"same training, no error bar",0.6463318953669139
+reflex equation,0.2-0.5,6,eye only,0.7461216506170929
+reflex equation,0.2-0.5,6,"late head, uncorrected",0.6508792055021043
+reflex equation,0.2-0.5,6,corrected with the estimate,0.7233051697168222
+reflex equation,0.2-0.5,6,corrected with the true delay,0.7260017510692507
+reflex equation,0.2-0.5,6,error-bar rule,0.7387694435920932
+reflex equation,0.2-0.5,6,learned weighting,0.7481319789408267
+reflex equation,0.2-0.5,6,"same training, no error bar",0.7592913024761353
+reflex equation,0.2-0.5,8,eye only,0.6556475629107121
+reflex equation,0.2-0.5,8,"late head, uncorrected",0.6029309188219896
+reflex equation,0.2-0.5,8,corrected with the estimate,0.7223617857670523
+reflex equation,0.2-0.5,8,corrected with the true delay,0.7305433172998669
+reflex equation,0.2-0.5,8,error-bar rule,0.6871260333874786
+reflex equation,0.2-0.5,8,learned weighting,0.7038169017960119
+reflex equation,0.2-0.5,8,"same training, no error bar",0.6676726791592555
+reflex equation,0.2-0.5,9,eye only,0.5245510845129163
+reflex equation,0.2-0.5,9,"late head, uncorrected",0.5001317263600248
+reflex equation,0.2-0.5,9,corrected with the estimate,0.5931617812010779
+reflex equation,0.2-0.5,9,corrected with the true delay,0.61240546744565
+reflex equation,0.2-0.5,9,error-bar rule,0.5357259997488921
+reflex equation,0.2-0.5,9,learned weighting,0.5685410132722577
+reflex equation,0.2-0.5,9,"same training, no error bar",0.5605019210618065
+reflex equation,0.2-0.5,12,eye only,0.6419922146508689
+reflex equation,0.2-0.5,12,"late head, uncorrected",0.6056916850939796
+reflex equation,0.2-0.5,12,corrected with the estimate,0.6655281094509187
+reflex equation,0.2-0.5,12,corrected with the true delay,0.6504084087495718
+reflex equation,0.2-0.5,12,error-bar rule,0.6760675031058426
+reflex equation,0.2-0.5,12,learned weighting,0.6380127802713129
+reflex equation,0.2-0.5,12,"same training, no error bar",0.6529138160893041
+reflex equation,0.2-0.5,16,eye only,0.5517518455521199
+reflex equation,0.2-0.5,16,"late head, uncorrected",0.5084318272721262
+reflex equation,0.2-0.5,16,corrected with the estimate,0.6054278325523154
+reflex equation,0.2-0.5,16,corrected with the true delay,0.6108202237804807
+reflex equation,0.2-0.5,16,error-bar rule,0.5631182035585816
+reflex equation,0.2-0.5,16,learned weighting,0.6252829326648304
+reflex equation,0.2-0.5,16,"same training, no error bar",0.5519862730059565
+reflex equation,0.2-0.5,17,eye only,0.6554666162475924
+reflex equation,0.2-0.5,17,"late head, uncorrected",0.6492460970001368
+reflex equation,0.2-0.5,17,corrected with the estimate,0.7079069561261344
+reflex equation,0.2-0.5,17,corrected with the true delay,0.7147415348912018
+reflex equation,0.2-0.5,17,error-bar rule,0.6774801077450128
+reflex equation,0.2-0.5,17,learned weighting,0.6478316206730025
+reflex equation,0.2-0.5,17,"same training, no error bar",0.6688917060199526
+reflex equation,0.2-0.5,22,eye only,0.4807018186519523
+reflex equation,0.2-0.5,22,"late head, uncorrected",0.4274921455185504
+reflex equation,0.2-0.5,22,corrected with the estimate,0.5929074811404443
+reflex equation,0.2-0.5,22,corrected with the true delay,0.6135124106055904
+reflex equation,0.2-0.5,22,error-bar rule,0.5399749122254252
+reflex equation,0.2-0.5,22,learned weighting,0.594462388370647
+reflex equation,0.2-0.5,22,"same training, no error bar",0.5686259822096387
+reflex equation,0.5-1,1,eye only,0.4697646836233589
+reflex equation,0.5-1,1,"late head, uncorrected",0.42101692565620163
+reflex equation,0.5-1,1,corrected with the estimate,0.5882211923240731
+reflex equation,0.5-1,1,corrected with the true delay,0.6055896986414259
+reflex equation,0.5-1,1,error-bar rule,0.5097178296631668
+reflex equation,0.5-1,1,learned weighting,0.5617168615834649
+reflex equation,0.5-1,1,"same training, no error bar",0.5611331169561551
+reflex equation,0.5-1,2,eye only,0.5306193348930419
+reflex equation,0.5-1,2,"late head, uncorrected",0.47611374417631
+reflex equation,0.5-1,2,corrected with the estimate,0.6566955511690977
+reflex equation,0.5-1,2,corrected with the true delay,0.6632744477466903
+reflex equation,0.5-1,2,error-bar rule,0.5976424123947259
+reflex equation,0.5-1,2,learned weighting,0.62041819319829
+reflex equation,0.5-1,2,"same training, no error bar",0.6355136406957285
+reflex equation,0.5-1,3,eye only,0.6333829341552876
+reflex equation,0.5-1,3,"late head, uncorrected",0.5928380085520971
+reflex equation,0.5-1,3,corrected with the estimate,0.6582373676844043
+reflex equation,0.5-1,3,corrected with the true delay,0.6814967737089785
+reflex equation,0.5-1,3,error-bar rule,0.6492814303527927
+reflex equation,0.5-1,3,learned weighting,0.6253346666458754
+reflex equation,0.5-1,3,"same training, no error bar",0.6618001270307757
+reflex equation,0.5-1,6,eye only,0.7316506055706069
+reflex equation,0.5-1,6,"late head, uncorrected",0.6394508920700146
+reflex equation,0.5-1,6,corrected with the estimate,0.6929257461113604
+reflex equation,0.5-1,6,corrected with the true delay,0.7002587735197776
+reflex equation,0.5-1,6,error-bar rule,0.7247855159227129
+reflex equation,0.5-1,6,learned weighting,0.7322384502828472
+reflex equation,0.5-1,6,"same training, no error bar",0.7567754861162492
+reflex equation,0.5-1,8,eye only,0.6715358662569537
+reflex equation,0.5-1,8,"late head, uncorrected",0.580905667831077
+reflex equation,0.5-1,8,corrected with the estimate,0.7439647138112857
+reflex equation,0.5-1,8,corrected with the true delay,0.7409875902908358
+reflex equation,0.5-1,8,error-bar rule,0.7029964613813209
+reflex equation,0.5-1,8,learned weighting,0.7243996301308013
+reflex equation,0.5-1,8,"same training, no error bar",0.6862614558763782
+reflex equation,0.5-1,9,eye only,0.5378980808181247
+reflex equation,0.5-1,9,"late head, uncorrected",0.5241826330753747
+reflex equation,0.5-1,9,corrected with the estimate,0.5960511180289065
+reflex equation,0.5-1,9,corrected with the true delay,0.6080251502443745
+reflex equation,0.5-1,9,error-bar rule,0.5653206302892793
+reflex equation,0.5-1,9,learned weighting,0.5810814614951847
+reflex equation,0.5-1,9,"same training, no error bar",0.5943183221654986
+reflex equation,0.5-1,12,eye only,0.7015522977066855
+reflex equation,0.5-1,12,"late head, uncorrected",0.6336601397256169
+reflex equation,0.5-1,12,corrected with the estimate,0.7318185658421839
+reflex equation,0.5-1,12,corrected with the true delay,0.7211445072524791
+reflex equation,0.5-1,12,error-bar rule,0.7306498664752377
+reflex equation,0.5-1,12,learned weighting,0.7215778331998284
+reflex equation,0.5-1,12,"same training, no error bar",0.722582887883455
+reflex equation,0.5-1,16,eye only,0.5659477210988911
+reflex equation,0.5-1,16,"late head, uncorrected",0.49267237258460395
+reflex equation,0.5-1,16,corrected with the estimate,0.6114609946482124
+reflex equation,0.5-1,16,corrected with the true delay,0.618238828097584
+reflex equation,0.5-1,16,error-bar rule,0.5895938390417998
+reflex equation,0.5-1,16,learned weighting,0.6183326223508265
+reflex equation,0.5-1,16,"same training, no error bar",0.5633293044277561
+reflex equation,0.5-1,17,eye only,0.6134248815429564
+reflex equation,0.5-1,17,"late head, uncorrected",0.595363222061027
+reflex equation,0.5-1,17,corrected with the estimate,0.6952946731897126
+reflex equation,0.5-1,17,corrected with the true delay,0.7018750382626342
+reflex equation,0.5-1,17,error-bar rule,0.6496044203421518
+reflex equation,0.5-1,17,learned weighting,0.6206590787008296
+reflex equation,0.5-1,17,"same training, no error bar",0.636660067389462
+reflex equation,0.5-1,22,eye only,0.5277538075378898
+reflex equation,0.5-1,22,"late head, uncorrected",0.44905999548371933
+reflex equation,0.5-1,22,corrected with the estimate,0.6282350710490128
+reflex equation,0.5-1,22,corrected with the true delay,0.6387074396552168
+reflex equation,0.5-1,22,error-bar rule,0.5823578082239966
+reflex equation,0.5-1,22,learned weighting,0.623292497734212
+reflex equation,0.5-1,22,"same training, no error bar",0.5967293070246311
