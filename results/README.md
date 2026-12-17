@@ -9,6 +9,7 @@ A rerun replaces its own folder.
 | `01_physics_vor_fit/` | Reflex equation: 6 folders (conditions A and B × offset, skew, jitter) |
 | `02_cnn_offset/` | CNN trained on delays 0-0.2 s (tests what happens beyond practice): 6 folders |
 | `02_cnn_offset/*__trained_0-1s/` | CNN trained on every delay, 0-1 s (the main comparison): 6 folders |
+| `02_cnn_offset/B__*__trained_0-1s__equation_moments/` | The same CNN in condition B, trained and scored on the reflex equation's moments only (like-for-like with the operator's `__equation_moments` folders): 3 folders |
 | `03_neural_operator/` | Fourier neural operator: 6 folders, plus 3 condition B folders ending `__equation_moments` (trained and scored on the reflex equation's moments, for comparison with 03b) |
 | `03b_response_model_ladder/` | The hybrid slot one step at a time (gain, Eq. 2 time constant, learned linear filter, operator): condition B × offset, skew, jitter; tables and figures for both moment choices (`__equation_moments`, `__every_confident_moment`) |
 | `04_compare_methods/` | All techniques side by side: the final tables and figures |
